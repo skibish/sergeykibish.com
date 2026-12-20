@@ -1,0 +1,335 @@
+/* ==========================================================================
+   WOVEN CRAFTWORLD FOOTER — Frayed Blanket-Stitch Seam + Imaginary Planet
+   ========================================================================== */
+@layer components {
+  footer.woven-footer {
+    @apply relative z-2 mt-8;
+  }
+
+  .seam-bridge {
+    @apply pointer-events-none relative z-3 w-full overflow-hidden;
+    height: 104px;
+    margin-top: -1px;
+  }
+
+  .seam-bridge svg {
+    @apply block h-full w-full;
+  }
+
+  .woven-world {
+    @apply relative overflow-hidden px-6 pb-20;
+    padding-top: 7.4rem;
+    margin-top: -102px;
+    color: #f7eed9;
+    background-color: #161822;
+    background-image:
+      radial-gradient(circle at 30% 48%, rgba(255, 224, 175, 0.1) 0%, transparent 52%),
+      radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.58) 100%),
+      var(--tex-burlap-dark);
+    background-size: auto, auto, 340px 340px;
+    box-shadow: inset 0 28px 42px rgba(0, 0, 0, 0.68);
+  }
+
+  html[data-theme="light"] .woven-world {
+    color: #251a10;
+    background-color: #cfc0a5;
+    background-image:
+      radial-gradient(circle at 30% 48%, rgba(255, 248, 228, 0.34) 0%, transparent 54%),
+      radial-gradient(circle at 50% 50%, transparent 46%, rgba(88, 60, 28, 0.22) 100%),
+      var(--tex-burlap-light);
+    background-size: auto, auto, 340px 340px;
+    box-shadow: inset 0 24px 36px rgba(48, 30, 12, 0.26);
+  }
+
+  .diorama {
+    @apply relative mx-auto grid items-center gap-12;
+    max-width: 1200px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  /* Imaginary-Continent Knitted Globe Stage */
+  .earth-stage {
+    @apply relative flex flex-col items-center justify-center py-3;
+  }
+
+  .earth-orbit {
+    @apply pointer-events-none absolute rounded-full;
+    inset: -16px 4% 26px;
+    border: 2px dashed rgba(244, 224, 178, 0.24);
+  }
+
+  html[data-theme="light"] .earth-orbit {
+    border-color: rgba(62, 40, 18, 0.28);
+  }
+
+  .earth-wrap {
+    @apply relative aspect-square;
+    width: min(392px, 86vw);
+  }
+
+  .earth-sphere {
+    @apply relative h-full w-full overflow-hidden rounded-full;
+    box-shadow: 0 28px 48px rgba(0, 0, 0, 0.58), 0 6px 14px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-theme="light"] .earth-sphere {
+    box-shadow: 0 24px 40px rgba(42, 26, 12, 0.36), 0 6px 12px rgba(42, 26, 12, 0.22);
+  }
+
+  .earth-sphere img {
+    @apply block h-full w-full object-cover;
+    object-position: 50% 50%;
+    transform: scale(1.25);
+  }
+
+  .earth-sphere::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-full;
+    background:
+      radial-gradient(circle at 30% 28%, rgba(255, 248, 228, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, transparent 56%, rgba(8, 10, 16, 0.48) 100%);
+  }
+
+  .earth-rim {
+    @apply pointer-events-none absolute;
+    inset: -11px;
+    width: calc(100% + 22px);
+    height: calc(100% + 22px);
+  }
+
+  /* 5 Woven Navigation Tiles pinned directly onto the imaginary continents */
+  .earth-wrap nav {
+    @apply pointer-events-none absolute inset-0 z-4;
+  }
+
+  .earth-wrap nav a {
+    @apply pointer-events-auto absolute inline-flex items-center gap-1.5 whitespace-nowrap rounded px-3 py-1.5 font-extrabold no-underline;
+    padding-left: 0.42rem;
+    border: 2px dashed rgba(247, 236, 208, 0.72);
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    letter-spacing: -0.01em;
+    color: #fbf4e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48);
+    background-blend-mode: multiply;
+    background-size: 200px 200px;
+    transform: translate(-50%, -50%) rotate(var(--pin-rot, 0deg));
+    box-shadow: 0 0 0 2.5px rgba(24, 15, 8, 0.88), 3px 6px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .earth-wrap nav a:hover {
+    @apply z-6;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.06);
+    box-shadow: 0 0 0 3px rgba(24, 15, 8, 0.92), 4px 10px 20px rgba(0, 0, 0, 0.58);
+  }
+
+  [data-pin="blog"] { top: 29%; left: 25%; --pin-rot: -4deg; background-color: #365f82; background-image: var(--tex-twill-denim); }
+  [data-pin="speaking"] { top: 26%; left: 72.5%; --pin-rot: 3.5deg; background-color: #b05638; background-image: var(--tex-wool-terracotta); }
+  [data-pin="about"] { top: 50%; left: 55%; --pin-rot: -2deg; background-color: #467852; background-image: var(--tex-burlap-light); }
+  [data-pin="others-say"] {
+    top: 74%; left: 27%; --pin-rot: -3deg;
+    background-color: #e4d2b2; background-image: var(--tex-burlap-light);
+    color: #24170c; text-shadow: none; border-color: rgba(64, 42, 20, 0.55);
+  }
+  [data-pin="music"] {
+    top: 75%; left: 75%; --pin-rot: 3deg;
+    background-color: #c88d32; background-image: var(--tex-wool-terracotta);
+    color: #fdf6e6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.58); border-color: rgba(248, 236, 210, 0.72);
+  }
+
+  .earth-wrap nav a[aria-current="page"] {
+    background-color: #f4be41;
+    background-image: var(--tex-burlap-light);
+    color: #1f1206;
+    text-shadow: none;
+    border-color: rgba(45, 28, 10, 0.72);
+    box-shadow: 0 0 0 3px #231407, 0 0 0 5px #f7e1aa, 4px 9px 18px rgba(0, 0, 0, 0.52);
+  }
+
+  .tack {
+    @apply inline-flex h-4 w-4 shrink-0;
+  }
+
+  .tack svg,
+  [data-corner-btn] svg {
+    @apply block h-full w-full;
+  }
+
+  /* Right cluster: woven garment Contact label + embroidered patches + care tag */
+  .woven-right {
+    @apply relative flex flex-col items-start gap-7;
+  }
+
+  a.contact-label {
+    @apply relative inline-block rounded-md p-2 no-underline;
+    background-color: #e6d3b1;
+    background-image: var(--tex-burlap-light);
+    background-size: 240px 240px;
+    background-blend-mode: multiply;
+    color: #22160c;
+    transform: rotate(-1.6deg);
+    box-shadow: inset 0 2px 0 rgba(255, 250, 238, 0.48), inset 0 -3px 6px rgba(64, 42, 18, 0.25), 0 14px 28px rgba(0, 0, 0, 0.44);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  a.contact-label:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: inset 0 2px 0 rgba(255, 250, 238, 0.55), 0 20px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  a.contact-label > div {
+    @apply rounded px-9 py-4;
+    border: 2px dashed rgba(62, 38, 16, 0.65);
+  }
+
+  a.contact-label strong {
+    @apply block font-extrabold leading-tight;
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    letter-spacing: -0.02em;
+  }
+
+  a.contact-label small {
+    @apply mt-1 block font-bold;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    opacity: 0.85;
+  }
+
+  [data-corner-btn] {
+    @apply pointer-events-none absolute;
+    width: 22px;
+    height: 22px;
+  }
+
+  [data-corner-btn="tl"] { top: 8px; left: 8px; }
+  [data-corner-btn="br"] { bottom: 8px; right: 8px; }
+
+  /* Embroidered Merrowed-Edge Woven Social Patches */
+  ul.patch-list {
+    @apply m-0 flex list-none flex-wrap gap-3 p-0;
+    max-width: 470px;
+  }
+
+  ul.patch-list a {
+    @apply inline-flex items-center rounded px-3.5 py-1.5 font-bold no-underline;
+    border: 2px dashed rgba(248, 236, 210, 0.72);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: #fdf6e6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    background-blend-mode: multiply;
+    background-size: 180px 180px;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.22), 0 0 0 3px #1c130c, 3px 6px 10px rgba(0, 0, 0, 0.42);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  ul.patch-list li:nth-child(3n+1) a { transform: rotate(-2.2deg); }
+  ul.patch-list li:nth-child(3n+2) a { transform: rotate(2deg); }
+  ul.patch-list li:nth-child(3n) a { transform: rotate(-1.1deg); }
+
+  ul.patch-list a:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.28), 0 0 0 3px #1c130c, 5px 10px 18px rgba(0, 0, 0, 0.5);
+  }
+
+  [data-patch="terracotta"] { background-color: #a94f34; background-image: var(--tex-wool-terracotta); }
+  [data-patch="moss"] { background-color: #3f704b; background-image: var(--tex-burlap-light); }
+  [data-patch="denim"] { background-color: #355e82; background-image: var(--tex-twill-denim); }
+  [data-patch="indigo"] { background-color: #2f3a5c; background-image: var(--tex-burlap-dark); }
+  [data-patch="flax"] {
+    background-color: #ddc9a5; background-image: var(--tex-burlap-light);
+    color: #24170c; text-shadow: none; border-color: rgba(66, 42, 18, 0.56);
+  }
+
+  /* Footer bottom row: stitched theme switcher + care-label copyright */
+  .footer-bottom {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .theme-toggle {
+    @apply inline-flex shrink-0 items-center gap-0.5 rounded p-0.5;
+    background-color: #e2d4b7;
+    background-image: var(--tex-burlap-light);
+    background-size: 200px 200px;
+    border: 2px dashed rgba(66, 42, 18, 0.56);
+    box-shadow: 0 0 0 3px #1c130c, 3px 5px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .theme-toggle button {
+    @apply cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-1 font-bold uppercase leading-tight;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    color: #3a2919;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .theme-toggle button:hover {
+    color: #160e07;
+  }
+
+  .theme-toggle button[aria-pressed="true"] {
+    background: #231910;
+    color: #f7eed9;
+  }
+
+  /* Folded woven garment care-label copyright */
+  .care-tag {
+    @apply inline-block px-3.5 py-1.5 font-bold uppercase;
+    padding-left: 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    background-color: #e9dec6;
+    background-image: var(--tex-burlap-light);
+    background-size: 200px 200px;
+    color: #2b1e12;
+    border-left: 5px solid #9d7b52;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+  .diorama {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .woven-right {
+    @apply items-center text-center;
+  }
+
+  ul.patch-list,
+  .footer-bottom {
+    @apply justify-center;
+  }
+
+  .earth-orbit {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .woven-world {
+    @apply px-3.5 pb-14;
+    padding-top: 6.5rem;
+  }
+
+  .earth-wrap nav a {
+    padding: 0.28rem 0.6rem 0.28rem 0.36rem;
+    font-size: 0.68rem;
+  }
+
+  .tack {
+    @apply h-3 w-3;
+  }
+
+  a.contact-label > div {
+    @apply px-6 py-3;
+  }
+}

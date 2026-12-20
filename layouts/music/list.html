@@ -1,25 +1,63 @@
-{{define "main" }}
+{{ define "title" }}{{ .Title }}{{ end }}
 
-{{ .Content }}
+{{ define "main" }}
+<section class="music-bill">
+  <header>
+    <p>{{ .Description }}</p>
+  </header>
 
-<h1 class="text-2xl font-bold my-12">Singles and albums</h1>
+  <ol>
+    {{- range $i, $rel := .Params.releases -}}
+      {{- $slug := $rel.slug | default ($rel.title | urlize) -}}
+      {{- $num := printf "%02d" (add $i 1) -}}
+      {{- $imgUrl := $rel.art -}}
+      {{- $imgW := 500 -}}
+      {{- $imgH := 500 -}}
+      {{- with $.Page.Resources.GetMatch $rel.art -}}
+        {{- $webp := .Fill "480x480 webp q82" | fingerprint -}}
+        {{- $imgUrl = $webp.RelPermalink -}}
+        {{- $imgW = $webp.Width -}}
+        {{- $imgH = $webp.Height -}}
+      {{- end -}}
+      {{- $spotifyEmbed := replaceRE `\?.*$` "" (replaceRE `open\.spotify\.com/` "open.spotify.com/embed/" $rel.spotify) -}}
+      {{- $appleEmbed := replaceRE `music\.apple\.com/` "embed.music.apple.com/" $rel.appleMusic }}
+    <li
+      data-music-slug="{{ $slug }}"
+      data-title="{{ $rel.title }}"
+      data-open="false"
+      data-spotify-embed="{{ $spotifyEmbed }}"
+      data-apple-embed="{{ $appleEmbed }}"
+    >
+      <button type="button" class="music-select" aria-expanded="false">
+        <span class="bill-num">{{ $num }}</span>
+        <span class="bill-title">{{ $rel.title }}</span>
+        <span class="bill-action">+ Play</span>
+      </button>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-12 my-6">
-  {{- range .Params.releases }}
-    {{- $u := .art }}
-    {{- with $.Page.Resources.GetMatch .art }}
-      {{- $webp := .Process "webp" }}
-      {{- $u = $webp.RelPermalink }}
+      <div class="bill-drawer" hidden>
+        <img src="{{ $imgUrl }}" width="{{ $imgW }}" height="{{ $imgH }}" alt="{{ $rel.title }} cover art" loading="lazy" decoding="async">
+        <div class="drawer-controls">
+          <div class="player-switch" role="group" aria-label="Choose embed player for {{ $rel.title }}">
+            <button type="button" data-player="spotify" aria-pressed="true">▶ Spotify</button>
+            <button type="button" data-player="apple" aria-pressed="false">▶ Apple Music</button>
+          </div>
+          <div class="embed-slot"></div>
+          <div class="stream-links">
+            <a href="{{ $rel.bandcamp | safeURL }}" target="_blank" rel="noopener">Bandcamp ↗</a>
+            <a href="{{ $rel.spotify | safeURL }}" target="_blank" rel="noopener">Spotify ↗</a>
+            <a href="{{ $rel.appleMusic | safeURL }}" target="_blank" rel="noopener">Apple Music ↗</a>
+          </div>
+        </div>
+      </div>
+    </li>
     {{- end }}
+  </ol>
+</section>
+{{ end }}
 
-  <div class="text-accent mb-6">
-    <img src="{{ $u | safeURL }}" alt="{{ .title }}" class="mb-3 mx-auto" loading="lazy">
-    <div class="flex flex-col">
-      <a class="btn mb-3" href="{{ .bandcamp | safeURL }}"  target="_blank" rel="noopener">Bandcamp</a>
-      <a class="btn mb-3" href="{{ .appleMusic | safeURL }}"  target="_blank" rel="noopener">Apple Music</a>
-      <a class="btn" href="{{ .spotify | safeURL }}"  target="_blank" rel="noopener">Spotify</a>
-    </div>
-  </div>
-  {{- end }}
-</div>
+{{ define "scripts" }}
+{{- with resources.Get "js/music.js" -}}
+  {{- $js := . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}
 {{ end }}

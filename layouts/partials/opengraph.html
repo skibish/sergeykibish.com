@@ -1,51 +1,122 @@
-{{/* fork: https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/opengraph.html */}}
+{{/* Per-world OpenGraph cards + offline dynamic Blog post OG generator */}}
 <meta property="og:title" content="{{ .Title }}" />
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 
 {{- if and (eq .Section "blog") .IsPage -}}
+  {{- $fontDisplay := resources.Get "fonts/BricolageGrotesque-ExtraBold.ttf" -}}
+  {{- $fontMono := resources.Get "fonts/FiraCode-Medium.ttf" -}}
+  {{- $image := resources.Get "cover.png" -}}
 
-{{- $fontRegular := resources.GetRemote "https://github.com/google/fonts/raw/5c3d8ef085f3084db38936d0dcd39a567dbc1e01/ofl/montserrat/Montserrat-Regular.ttf" -}}
-{{- $fontBold := resources.GetRemote "https://github.com/google/fonts/raw/5c3d8ef085f3084db38936d0dcd39a567dbc1e01/ofl/montserrat/Montserrat-Bold.ttf" -}}
-{{- $image := resources.Get "cover.png" -}}
-{{- $image = $image.Filter (images.Text .Title (dict
-  "font" $fontBold
-  "color" "#292a4f"
-  "size" 80
-  "linespacing" 2
-  "x" 40
-  "y" 60
-)) -}}
-{{- $date := dateFormat "Jan 2, 2006" .Date -}}
-{{- $b := printf "Sergey's Blog · %s (%d minutes to read)" $date .ReadingTime -}}
-{{- $image = $image.Filter (images.Text $b (dict
-  "font" $fontRegular
-  "color" "#292a4f"
-  "size" 40
-  "linespacing" 2
-  "x" 40
-  "y" 460
-)) -}}
-{{- $u := printf "%s" $.Site.BaseURL -}}
-{{- $image = $image.Filter (images.Text $u (dict
-  "font" $fontRegular
-  "color" "#292a4f"
-  "size" 40
-  "linespacing" 2
-  "x" 40
-  "y" 520
-))}}
-<meta property="og:image" content="{{ $image.Permalink }}"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="{{ $image.Permalink }}"/>
+  {{- /* Determine category eyebrow */ -}}
+  {{- $eyebrow := "FIELD NOTE" -}}
+  {{- $eyebrowColor := "#c81e36" -}}
+  {{- with (.GetTerms "blog/categories") -}}
+    {{- $first := index . 0 -}}
+    {{- $eyebrow = upper $first.LinkTitle -}}
+  {{- end -}}
+
+  {{- /* Adaptive title size & word-wrap so text stays well clear of right divider tabs */ -}}
+  {{- $titleLen := len .Title -}}
+  {{- $titleSize := 60 -}}
+  {{- $maxChars := 22 -}}
+  {{- $lineSpacing := 10 -}}
+  {{- if gt $titleLen 62 -}}
+    {{- $titleSize = 42 -}}
+    {{- $maxChars = 34 -}}
+    {{- $lineSpacing = 8 -}}
+  {{- else if gt $titleLen 38 -}}
+    {{- $titleSize = 50 -}}
+    {{- $maxChars = 28 -}}
+    {{- $lineSpacing = 9 -}}
+  {{- end -}}
+
+  {{- $lines := slice -}}
+  {{- $cur := "" -}}
+  {{- range split .Title " " -}}
+    {{- if eq $cur "" -}}
+      {{- $cur = . -}}
+    {{- else if le (len (printf "%s %s" $cur .)) $maxChars -}}
+      {{- $cur = printf "%s %s" $cur . -}}
+    {{- else -}}
+      {{- $lines = $lines | append $cur -}}
+      {{- $cur = . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne $cur "" -}}
+    {{- $lines = $lines | append $cur -}}
+  {{- end -}}
+  {{- if gt (len $lines) 4 -}}
+    {{- $lines = first 4 $lines -}}
+  {{- end -}}
+  {{- $wrappedTitle := delimit $lines "\n" -}}
+
+  {{- $image = $image.Filter (images.Text $eyebrow (dict
+    "font" $fontMono
+    "color" $eyebrowColor
+    "size" 24
+    "x" 158
+    "y" 86
+  )) -}}
+  {{- $image = $image.Filter (images.Text $wrappedTitle (dict
+    "font" $fontDisplay
+    "color" "#1a1b22"
+    "size" $titleSize
+    "linespacing" $lineSpacing
+    "x" 158
+    "y" 148
+  )) -}}
+  {{- $date := dateFormat "Jan 2, 2006" .Date -}}
+  {{- $meta := printf "Sergey's Blog · %s · %d min read" $date .ReadingTime -}}
+  {{- $image = $image.Filter (images.Text $meta (dict
+    "font" $fontMono
+    "color" "#585a68"
+    "size" 22
+    "x" 158
+    "y" 472
+  )) -}}
+  {{- $image = $image.Filter (images.Text "sergeykibish.com" (dict
+    "font" $fontMono
+    "color" "#c81e36"
+    "size" 22
+    "x" 158
+    "y" 516
+  )) -}}
+<meta property="og:image" content="{{ $image.Permalink }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ $image.Permalink }}" />
 {{- else -}}
+  {{- $ogPath := "" -}}
+  {{- if or (eq .Section "blog") (hasPrefix .Section "blog/") -}}
+    {{- $ogPath = "img/og/blog.png" -}}
+  {{- else if eq .Section "speaking" -}}
+    {{- $ogPath = "img/og/speaking.png" -}}
+  {{- else if eq .Section "others-say" -}}
+    {{- $ogPath = "img/og/others-say.png" -}}
+  {{- else if eq .Section "music" -}}
+    {{- $ogPath = "img/og/music.png" -}}
+  {{- end -}}
 
-{{with $.Site.Params.images }}
-<meta property="og:image" content="{{ index . 0 | absURL }}" />
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="{{ index . 0 | absURL }}"/>
-{{- end -}}
+  {{- $ogImg := "" -}}
+  {{- if $ogPath -}}
+    {{- with resources.Get $ogPath -}}
+      {{- $fp := . | fingerprint -}}
+      {{- $ogImg = $fp.Permalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (not $ogImg) $.Site.Params.images -}}
+    {{- $ogImg = index $.Site.Params.images 0 | absURL -}}
+  {{- end -}}
+  {{- with $ogImg }}
+<meta property="og:image" content="{{ . }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ . }}" />
+  {{- end -}}
 {{- end -}}
 
 {{- if .IsPage }}
@@ -62,7 +133,6 @@
 <meta property="og:video" content="{{ . | absURL }}" />
 {{ end }}{{ end }}
 
-{{- /* If it is part of a series, link to related articles */}}
 {{- $permalink := .Permalink }}
 {{- $siteSeries := .Site.Taxonomies.series }}
 {{ with .Params.series }}{{- range $name := . }}
@@ -72,11 +142,9 @@
   {{- end }}
 {{ end }}{{ end }}
 
-{{- /* Facebook Page Admin ID for Domain Insights */}}
 {{- with .Site.Params.Social.facebook_admin }}<meta property="fb:admins" content="{{ . }}" />{{ end }}
 
-{{- /* Twitter card */}}
-<meta name="twitter:title" content="{{ .Title }}"/>
-<meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}"/>
-<meta name="twitter:site" content="@s_kibish"/>
-<meta name="twitter:creator" content="@s_kibish"/>
+<meta name="twitter:title" content="{{ .Title }}" />
+<meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}"/>
+<meta name="twitter:site" content="@skibish" />
+<meta name="twitter:creator" content="@skibish" />

@@ -1,16 +1,50 @@
-{{define "main" }}
+{{ define "title" }}{{ .Title }}{{ end }}
 
-{{ .Content }}
+{{ define "main" }}
+{{- $pages := .Pages.ByDate.Reverse -}}
+{{- $heroDone := false -}}
+{{- $needMonograph := false -}}
+{{- $buf := slice -}}
+<section class="broadsheet">
+  <header>
+    <h1>Others Say</h1>
+  </header>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-  {{ range .Pages.ByDate.Reverse }}
-  <article>
-    <h1 id="{{.File.TranslationBaseName}}">{{.Params.name}}</h1>
-    <div class="text-2xl font-normal">{{.Title}} at {{.Params.company}}</div>
-    <blockquote class="after:content-['\2033'] before:content-['\2033'] mt-3 mb-3">{{.Params.quote}}</blockquote>
-    {{.Content}}
-  </article>
-  {{ end }}
-</div>
+  {{- range $p := $pages -}}
+    {{- if not $heroDone -}}
+      {{- $heroDone = true -}}
+      {{- $spread := cond $p.Params.featured "inverted" "hero" -}}
+      {{- partial "review-card.html" (dict "page" $p "spread" $spread) -}}
+    {{- else if $p.Params.featured -}}
+      {{- if eq (len $buf) 1 -}}
+        {{- partial "review-card.html" (dict "page" (index $buf 0) "spread" "monograph") -}}
+      {{- else if eq (len $buf) 2 }}
+  <div data-spread="pair">
+    {{- partial "review-card.html" (dict "page" (index $buf 0)) -}}
+    {{- partial "review-card.html" (dict "page" (index $buf 1)) -}}
+  </div>
+      {{- end -}}
+      {{- $buf = slice -}}
+      {{- $needMonograph = false -}}
+      {{- partial "review-card.html" (dict "page" $p "spread" "inverted") -}}
+    {{- else if $needMonograph -}}
+      {{- $needMonograph = false -}}
+      {{- partial "review-card.html" (dict "page" $p "spread" "monograph") -}}
+    {{- else -}}
+      {{- $buf = $buf | append $p -}}
+      {{- if eq (len $buf) 2 }}
+  <div data-spread="pair">
+    {{- partial "review-card.html" (dict "page" (index $buf 0)) -}}
+    {{- partial "review-card.html" (dict "page" (index $buf 1)) -}}
+  </div>
+        {{- $buf = slice -}}
+        {{- $needMonograph = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 
-{{end}}
+  {{- if eq (len $buf) 1 -}}
+    {{- partial "review-card.html" (dict "page" (index $buf 0) "spread" "monograph") -}}
+  {{- end }}
+</section>
+{{ end }}

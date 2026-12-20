@@ -3,7 +3,7 @@ title: Sergey's Music
 outputs:
   - html
 description: >
-  Here you can find my singles, albums and playlists
+  Here you can find my singles and albums
 date: 2020-11-18T22:52:19+02:00
 releases:
   - title: Elevator
@@ -39,4 +39,4 @@ I started my acquaintance with music by listening to it, then through piano, DJi
 
 Now I explore how to write music in different genres using DAW and what is available now.
 During this new exploration I found that I want to share my music with wider audience.
-Here you can find my singles, albums and playlists.
+Here you can find my singles and albums.

@@ -1,52 +1,103 @@
-<footer class="grid grid-cols-1 md:grid-cols-6 md:gap-6 auto-cols-max mt-3">
-  <a class="md:col-span-3 btn-contactme border-4 flex justify-center items-center" href="mailto:{{.Site.Params.author.email}}"><div class="m-9">Contact me</div></a>
-  <nav class="mt-3 md:mt-0">
-    <h1 class="font-bold">Nav</h1>
-    <ul class="list-none">
-      {{- range .Site.Menus.main -}}
-      <li>
-        <a class="text-violet-900 dark:text-violet-100 hover:underline" href="{{ .URL }}" rel="me">
-          {{- .Name -}}
-        </a>
-      </li>
-      {{- end -}}
-    </ul>
-  </nav>
-
-  <div class="mt-3 md:mt-0">
-    <h1 class="font-bold">Social</h1>
-    <ul class="list-none">
-      {{- range hugo.Data.footerLinks.social -}}
-      <li>
-        <a class="text-violet-900 dark:text-violet-100 hover:underline" href="{{ .link }}" rel="me">
-          {{- .title -}}
-        </a>
-      </li>
-      {{- end -}}
-    </ul>
+{{- $page := .page -}}
+{{- $world := .world | default "about" -}}
+{{- $earth := (resources.Get "img/craft/craft-earth.jpg").Fill "640x640 webp q80" | fingerprint -}}
+{{- $buttonSvg := `<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14.5" cy="15.5" r="12.5" fill="rgba(0,0,0,0.36)"/><circle cx="14" cy="14" r="12.5" fill="#c79a66" stroke="#3b2310" stroke-width="1.4"/><circle cx="14" cy="14" r="9.4" fill="none" stroke="rgba(255,244,224,0.45)" stroke-width="1.2"/><circle cx="14" cy="14" r="8.4" fill="none" stroke="rgba(59,35,16,0.38)" stroke-width="1"/><circle cx="10.2" cy="10.2" r="1.7" fill="#2c190a"/><circle cx="17.8" cy="10.2" r="1.7" fill="#2c190a"/><circle cx="10.2" cy="17.8" r="1.7" fill="#2c190a"/><circle cx="17.8" cy="17.8" r="1.7" fill="#2c190a"/><path d="M10.2 10.2L17.8 17.8M17.8 10.2L10.2 17.8" stroke="#f7eed6" stroke-width="2" stroke-linecap="round"/></svg>` -}}
+{{- $hemTile := "M-1,0 L241,0 L241,34 L200,32 L160,36 L120,31 L80,35 L40,32 L-1,34 Z" -}}
+{{- $patches := slice "terracotta" "moss" "denim" "indigo" "terracotta" "moss" -}}
+<footer class="woven-footer">
+  <div class="seam-bridge" aria-hidden="true">
+    <svg width="100%" height="104">
+      <defs>
+        <pattern id="seam-tile" width="240" height="104" patternUnits="userSpaceOnUse">
+          <g>
+            {{- range $i := seq 0 11 }}
+              {{- $x := add (mul $i 20) 10 -}}
+              {{- $angle := mul (mul 2.0 math.Pi) (div (float $x) 240.0) -}}
+              {{- $y := add 33 (math.Round (mul (math.Sin $angle) 3)) -}}
+              {{- $len := add 16 (mul (mod $i 5) 5) -}}
+              {{- $dx := sub (mul (mod $i 3) 4) 4 -}}
+              {{- $sw := cond (eq (mod $i 3) 0) "1.8" "1.2" -}}
+              {{- $col := cond (eq (mod $i 2) 0) "#d9c298" "#a88352" -}}
+            <path d="M{{ $x }},{{ sub $y 2 }} Q{{ add $x $dx }},{{ add $y (div $len 2) }} {{ sub $x (div $dx 2) }},{{ add $y $len }}" fill="none" stroke="{{ $col }}" stroke-width="{{ $sw }}" stroke-linecap="round" opacity="0.72"/>
+            {{- end }}
+          </g>
+          <path d="{{ $hemTile }}" fill="rgba(0,0,0,0.16)" transform="translate(0,10)"/>
+          <path d="{{ $hemTile }}" fill="rgba(0,0,0,0.34)" transform="translate(0,5)"/>
+          <path d="{{ $hemTile }}" fill="var(--seam-bg, var(--bg))"/>
+          <g>
+            {{- range $i := seq 0 9 }}
+              {{- $x := add (mul $i 24) 12 -}}
+              {{- $angle := mul (mul 2.0 math.Pi) (div (float $x) 240.0) -}}
+              {{- $y := add 33 (math.Round (mul (math.Sin $angle) 3)) -}}
+            <circle cx="{{ $x }}" cy="{{ sub $y 10 }}" r="1.4" fill="rgba(0,0,0,0.45)"/>
+            <line x1="{{ $x }}" y1="{{ sub $y 10 }}" x2="{{ add $x 2 }}" y2="{{ add $y 9 }}" stroke="rgba(0,0,0,0.36)" stroke-width="4" stroke-linecap="round" transform="translate(0,1.5)"/>
+            <line x1="{{ $x }}" y1="{{ sub $y 10 }}" x2="{{ add $x 2 }}" y2="{{ add $y 9 }}" stroke="#f2deb2" stroke-width="2.8" stroke-linecap="round"/>
+            {{- end }}
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="104" fill="url(#seam-tile)"/>
+    </svg>
   </div>
 
-  <div class=" mt-3 md:mt-0">
-    <h1 class="font-bold">Various</h1>
-    <ul class="list-none">
-    {{- $b := .Site.GetPage "/blog" -}}
-    {{- $rss := $b.OutputFormats.Get "rss" -}}
-      <li>
-        <a class="text-violet-900 dark:text-violet-100 hover:underline" href="{{ $rss.Permalink }}">Blog RSS Feed</a>
-      </li>
-    {{ range $k, $v := .Site.Taxonomies }}
-      <li>
-        <a class="text-violet-900 dark:text-violet-100 hover:underline" href="{{ $k | absURL }}" rel="me">
-          {{- delimit (split $k "/") " " | title -}}
-        </a>
-      </li>
-    {{ end }}
-    </ul>
-  </div>
+  <div class="woven-world">
+    <div class="diorama">
+      <div class="earth-stage">
+        <div class="earth-orbit" aria-hidden="true"></div>
+        <div class="earth-wrap">
+          <div class="earth-sphere">
+            <img src="{{ $earth.RelPermalink }}" width="392" height="392" alt="Hand-knitted wool planet with five imaginary felt, burlap, and tweed continents" loading="lazy" decoding="async">
+          </div>
+          <svg class="earth-rim" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="193" fill="none" stroke="rgba(244,224,178,0.58)" stroke-width="2.6" stroke-dasharray="10 8" stroke-linecap="round"/>
+            <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(30,18,8,0.42)" stroke-width="1.2" stroke-dasharray="10 8"/>
+          </svg>
+          <nav aria-label="Footer navigation">
+            {{- range $page.Site.Menus.main }}
+              {{- $pin := cond (eq .URL "/") "about" (or .PageRef "about") -}}
+              {{- $isActive := eq $world $pin }}
+            <a href="{{ .URL }}" data-pin="{{ $pin }}"{{ if $isActive }} aria-current="page"{{ end }}>
+              <span class="tack" aria-hidden="true">{{ $buttonSvg | safeHTML }}</span>
+              <span>{{ .Name }}</span>
+            </a>
+            {{- end }}
+          </nav>
+        </div>
+      </div>
 
-  <div class="md:col-span-6 my-6">
-    {{- .Site.Copyright | safeHTML -}}
+      <div class="woven-right">
+        <a href="mailto:{{ $page.Site.Params.author.email }}" class="contact-label">
+          <span data-corner-btn="tl" aria-hidden="true">{{ $buttonSvg | safeHTML }}</span>
+          <span data-corner-btn="br" aria-hidden="true">{{ $buttonSvg | safeHTML }}</span>
+          <div>
+            <strong>Contact me</strong>
+            <small>{{ $page.Site.Params.author.email }}</small>
+          </div>
+        </a>
+
+        <ul class="patch-list" aria-label="Social and extra links">
+          {{- range $i, $s := hugo.Data.footerLinks.social }}
+            {{- $tone := index $patches (mod $i (len $patches)) }}
+          <li><a href="{{ $s.link }}" target="_blank" rel="noopener me" data-patch="{{ $tone }}">{{ $s.title }}</a></li>
+          {{- end }}
+          {{- $b := $page.Site.GetPage "/blog" -}}
+          {{- with $b.OutputFormats.Get "rss" }}
+          <li><a href="{{ .Permalink }}" data-patch="flax">RSS</a></li>
+          {{- end }}
+          {{- range $k, $v := $page.Site.Taxonomies }}
+          <li><a href="{{ $k | absURL }}" data-patch="flax">{{ delimit (split $k "/") " " | title }}</a></li>
+          {{- end }}
+        </ul>
+
+        <div class="footer-bottom">
+          <div class="theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-theme-btn="auto" aria-pressed="true">Auto</button>
+          </div>
+          <span class="care-tag">{{ $page.Site.Copyright | safeHTML }}</span>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
-
-

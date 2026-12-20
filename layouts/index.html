@@ -1,73 +1,81 @@
 {{ define "main" }}
-<header>
-  <div class="text-8xl md:text-9xl font-bold">{{ $.Site.Params.author.name }}</div>
-  <div class="text-4xl mt-6">Problem Solver. Sorting Chaos.</div>
-</header>
+{{- $craftDrifts := slice
+  (dict "dx" "-38px" "dy" "18px" "rot" "-2.4deg")
+  (dict "dx" "46px" "dy" "-16px" "rot" "2.1deg")
+  (dict "dx" "-30px" "dy" "24px" "rot" "-1.6deg")
+  (dict "dx" "52px" "dy" "12px" "rot" "2.7deg")
+  (dict "dx" "-44px" "dy" "-14px" "rot" "-2.2deg")
+  (dict "dx" "34px" "dy" "20px" "rot" "1.8deg")
+-}}
+{{- $pathDrifts := slice
+  (dict "dx" "26px" "dy" "-10px" "rot" "1.2deg")
+  (dict "dx" "-34px" "dy" "14px" "rot" "-1.5deg")
+  (dict "dx" "38px" "dy" "8px" "rot" "1.4deg")
+  (dict "dx" "-24px" "dy" "-12px" "rot" "-1.1deg")
+  (dict "dx" "30px" "dy" "14px" "rot" "1.3deg")
+-}}
+<article class="about-room">
+  <section data-chamber="open">
+    <div class="edge-rail" aria-hidden="true"><span></span></div>
 
-<hr class="mt-4" />
+    <header>
+      <h1>Sergey<br>Kibish</h1>
+      <p>Problem Solver. <span>Sorting Chaos.</span></p>
+      <div class="sort-wrap">
+        <button type="button" class="sort-trigger">Sort it out?</button>
+      </div>
+    </header>
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:gap-12 leading-7 mt-8 mb-20">
-
-  <div>
-    <h1 class="my-3">Who am I</h1>
-
-    {{ .Params.about | markdownify }}
-  </div>
-
-  <div>
-    <h1 class="my-3">I'm really good at</h1>
-
-    <ul class="list-disc pl-4 mb-5">
-      {{- range .Params.good_at -}}
-      <li>{{ . }}</li>
-      {{- end -}}
-    </ul>
-  </div>
-
-  <div>
-    <h1 class="my-3">What I'm looking to do next</h1>
-
-    {{ .Params.todo_next | markdownify }}
-    <p>
-      <a href="https://www.youtube.com/watch?v=TSNerxNwWtU" target="_blank" rel="noopener"
-        data-play-video>
-        Just imagine what I can bring you.
-      </a>
-    </p>
-  </div>
-
-  <div>
-    <h1 class="my-3">Highlights</h1>
-
-    <dl>
-      {{- range .Params.achievements -}}
-      <dt class="font-bold">{{ .title }}</dt>
-      <dd>{{ .description }}</dd>
-      {{- end -}}
-    </dl>
-  </div>
-</div>
-
-<h1 class="my-3">Notes</h1>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-12 leading-7 mb-20">
-  {{- range first 3 (where .Site.RegularPages "Section" "blog") -}}
-  <div>
-    <h1 class="font-normal"><div>{{ dateFormat "Jan 2, 2006" .Date }}</div></h1>
-    <h1><a class="font-bold text-violet-900 dark:text-violet-100 hover:underline" href="{{ .Permalink }}">{{ .Title }}</a></h1>
-  </div>
-  {{- end -}}
-</div>
-
-<h1 class="my-3">Others say</h1>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20 leading-7">
-  {{- range first 3 (where (where .Site.RegularPages "Section" "others-say") "Params.featured" "==" true) -}}
-  <div class="flex flex-col">
-    <blockquote class="h-full after:content-['\2033'] before:content-['\2033']" cite="/others-say/#{{ .File.TranslationBaseName }}">{{ .Params.quote }}</blockquote>
-    <div class="mt-3">
-      <a class="font-bold text-violet-900 dark:text-violet-100 hover:underline" href="/others-say/#{{ .File.TranslationBaseName }}">{{ .Params.name }}</a>
-      <div>{{ .Title }} at {{ .Params.company }}</div>
+    <div class="who-zone" data-chaos style="--dx:-24px;--dy:12px;--rot:-1.1deg">
+      {{ .Params.about | markdownify }}
     </div>
-  </div>
-  {{- end -}}
-</div>
+  </section>
+
+  <section data-chamber="field">
+    <div class="craft-zone">
+      <h2>I am really good at</h2>
+      <ul>
+        {{- range $i, $item := .Params.good_at }}
+          {{- $d := index $craftDrifts (mod $i (len $craftDrifts)) }}
+        <li data-chaos style="--dx:{{ $d.dx }};--dy:{{ $d.dy }};--rot:{{ $d.rot }}">{{ $item }}</li>
+        {{- end }}
+      </ul>
+    </div>
+
+    <div class="mid-rail" aria-hidden="true"></div>
+
+    <div class="path-zone">
+      <h2>Highlights</h2>
+      <dl>
+        {{- range $i, $item := .Params.achievements }}
+          {{- $d := index $pathDrifts (mod $i (len $pathDrifts)) }}
+        <div data-chaos style="--dx:{{ $d.dx }};--dy:{{ $d.dy }};--rot:{{ $d.rot }}">
+          <dt>
+            {{- with $item.period }}<time>{{ . }}</time>{{ end }}
+            <span>{{ $item.title }}</span>
+          </dt>
+          <dd>{{ $item.description }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+    </div>
+  </section>
+
+  <section data-chamber="horizon">
+    <div aria-hidden="true"></div>
+    <div class="next-zone" data-chaos style="--dx:24px;--dy:12px;--rot:-0.8deg">
+      {{ .Params.todo_next | markdownify }}
+      <a href="https://www.youtube.com/watch?v=TSNerxNwWtU" target="_blank" rel="noopener">
+        Just imagine what I can bring you ↗
+      </a>
+    </div>
+  </section>
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+{{- with resources.Get "js/about.js" -}}
+  {{- $js := . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end -}}
+{{ end }}

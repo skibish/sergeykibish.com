@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="84" fill="#101114"/>
+  <!-- Offset crimson-magenta wheatpaste shadow -->
+  <g transform="rotate(-4 256 256)">
+    <rect x="64" y="106" width="408" height="332" rx="18" fill="#d91c3a"/>
+    <!-- Acid-lime sticker block -->
+    <rect x="38" y="76" width="408" height="332" rx="18" fill="#c7ff0d" stroke="#f6f4ee" stroke-width="20"/>
+    <!-- Bold geometric SK monogram -->
+    <g transform="translate(-23.7 28.0) scale(0.82)" fill="#0a0b0e">
+      <path d="M204 374c-25 0-48-4-68-13l18-48c18 8 36 12 54 12 18 0 27-6 27-16 0-12-13-17-37-23-38-9-64-27-64-67 0-43 34-73 88-73 24 0 46 4 63 12l-18 47c-15-7-31-10-46-10-18 0-27 7-27 16 0 11 12 16 37 22 39 9 64 27 64 68 0 44-34 73-91 73Z"/>
+      <path d="M312 150h58v92l74-92h64l-84 102 90 118h-68l-60-81-16 19v62h-58V150Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   BASE ELEMENTS & PERSISTENT PORTAL NAVIGATION
+   ========================================================================== */
+@layer base {
+  html {
+    font-size: 19px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 820px) {
+    html { font-size: 17px; }
+  }
+
+  body {
+    @apply m-0 min-h-screen flex flex-col overflow-x-hidden font-medium;
+    font-family: var(--font-body);
+    line-height: 1.65;
+    color: var(--ink);
+    background-color: var(--bg);
+    transition: background-color 0.32s ease;
+  }
+
+  main {
+    @apply relative z-1 flex-auto;
+  }
+
+  img {
+    @apply block max-w-full h-auto;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  header.site-nav {
+    @apply sticky top-0 z-50;
+    background: var(--nav-bg);
+    border-bottom: 2px solid var(--nav-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  html[data-world="speaking"] header.site-nav {
+    border-bottom-width: 3px;
+  }
+
+  html[data-world="blog"] header.site-nav {
+    border-bottom-style: dashed;
+  }
+
+  /* Avoid backdrop-filter compositing over the live About canvas (Safari 60fps) */
+  html[data-world="about"] header.site-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--nav-bg);
+  }
+
+  header.site-nav > div {
+    @apply mx-auto flex flex-wrap items-center justify-between gap-3 px-5 py-2.5;
+    max-width: 1260px;
+  }
+
+  header.site-nav nav ul {
+    @apply m-0 flex list-none items-center gap-1 overflow-x-auto p-1;
+    scrollbar-width: none;
+  }
+
+  header.site-nav nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  header.site-nav nav a {
+    @apply inline-block whitespace-nowrap rounded-full px-3.5 py-1.5 font-extrabold no-underline;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    color: var(--ink-muted);
+  }
+
+  header.site-nav nav a:hover {
+    color: var(--ink);
+    background: var(--border-soft);
+  }
+
+  header.site-nav nav a[aria-current="page"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  html[data-world="blog"] header.site-nav nav a[aria-current="page"] {
+    font-family: var(--font-hand);
+    border-radius: 8px 8px 0 0;
+  }
+
+  html[data-world="about"] header.site-nav nav a[aria-current="page"] {
+    background: var(--about-sort-color, var(--accent-chaos));
+    color: var(--accent-ink);
+  }
+
+  html[data-world="about"][data-calm="true"] header.site-nav nav a[aria-current="page"] {
+    background: var(--accent);
+  }
+
+  html[data-world="speaking"] header.site-nav nav a[aria-current="page"] {
+    font-family: var(--font-marker);
+    font-weight: 400;
+    font-size: 0.94rem;
+    letter-spacing: 0.01em;
+    border-radius: 2px;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 var(--border);
+    transform: rotate(-2.5deg);
+  }
+
+  html[data-world="speaking"][data-theme="light"] header.site-nav nav a[aria-current="page"] {
+    background: var(--accent-2);
+    color: #0b0b0e;
+  }
+
+  html[data-world="speaking"][data-theme="dark"] header.site-nav nav a[aria-current="page"] {
+    background: var(--accent);
+    color: #0a0b0e;
+    border-color: #f6f4ee;
+    box-shadow: 3px 3px 0 var(--accent-2);
+  }
+
+  html[data-world="others-say"] header.site-nav nav a[aria-current="page"] {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 -3px 0 var(--accent);
+    border-radius: 0;
+  }
+
+  html[data-world="music"] header.site-nav nav a[aria-current="page"] {
+    font-family: var(--font-anton);
+    font-weight: 400;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.34rem 0.95rem;
+  }
+
+  /* Focus ring for keyboard accessibility */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* 404 screen */
+  section.not-found {
+    @apply mx-auto px-5 py-16;
+    max-width: 960px;
+  }
+
+  section.not-found pre {
+    @apply mb-8 overflow-x-auto text-xs leading-none;
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  section.not-found p {
+    @apply mb-4 text-lg;
+  }
+
+  section.not-found a {
+    @apply font-bold underline underline-offset-4;
+    color: var(--accent);
+  }
+
+  /* Visually hidden helper for screen readers */
+  .sr-only {
+    @apply absolute h-px w-px overflow-hidden p-0 -m-px border-0;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+  html[data-world="about"] header.site-nav nav a[aria-current="page"] {
+    background: var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  header.site-nav > div {
+    @apply px-3 py-2 gap-2;
+  }
+
+  header.site-nav nav a {
+    @apply px-2.5 py-1;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 430px) {
+  header.site-nav nav a {
+    @apply px-2 py-1;
+    font-size: 0.76rem;
+  }
+
+  html[data-world="speaking"] header.site-nav nav a[aria-current="page"] {
+    font-size: 0.8rem;
+  }
+}

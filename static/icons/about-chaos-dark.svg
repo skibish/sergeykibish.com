@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#07080b"/>
+  <!-- Vermilion Chaos spine -->
+  <rect x="58" y="72" width="28" height="368" rx="14" fill="#ff3b24"/>
+  <!-- Electric Kyber clash slash -->
+  <line x1="24" y1="212" x2="128" y2="128" stroke="#2ec4ff" stroke-width="24" stroke-linecap="round"/>
+  <!-- White-hot clash diamond -->
+  <polygon points="72,138 96,170 72,202 48,170" fill="#ffffff"/>
+  <!-- Bold geometric SK monogram -->
+  <g transform="translate(15.4 31.5) scale(0.86)" fill="#f1ede6">
+    <path d="M204 374c-25 0-48-4-68-13l18-48c18 8 36 12 54 12 18 0 27-6 27-16 0-12-13-17-37-23-38-9-64-27-64-67 0-43 34-73 88-73 24 0 46 4 63 12l-18 47c-15-7-31-10-46-10-18 0-27 7-27 16 0 11 12 16 37 22 39 9 64 27 64 68 0 44-34 73-91 73Z"/>
+    <path d="M312 150h58v92l74-92h64l-84 102 90 118h-68l-60-81-16 19v62h-58V150Z"/>
+  </g>
+</svg>

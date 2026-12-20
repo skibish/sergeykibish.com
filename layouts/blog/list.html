@@ -1,22 +1,58 @@
-{{define "main" }}
+{{ define "title" }}{{ if eq .Kind "term" }}{{ if in .Data.Plural "categories" }}{{ .Title }} — Sergey's Blog{{ else }}#{{ .Title | urlize }} — Sergey's Blog{{ end }}{{ else }}{{ .Title }}{{ end }}{{ end }}
 
-{{ .Content }}
+{{ define "main" }}
+{{- $isTerm := eq .Kind "term" -}}
+{{- $isCat := and $isTerm (in .Data.Plural "categories") -}}
+{{- $slug := .Title | urlize -}}
+{{- $activeSlug := cond $isCat $slug "all" -}}
+{{- $pillLabel := "All Notes" -}}
+{{- if $isCat -}}
+  {{- $pillLabel = .Title -}}
+{{- else if $isTerm -}}
+  {{- $pillLabel = printf "#%s" $slug -}}
+{{- end -}}
+<section class="notebook">
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
 
-<div class="grid grid-cols-1 md:grid-cols-6">
-{{ range (.Pages.GroupByDate "2006") }}
-  <div class="md:col-span-2">
-    <div class="md:sticky md:top-0 text-7xl font-bold">{{ .Key }}</div>
+  <div class="binder" data-cat="{{ $activeSlug }}">
+    <div class="sheet">
+      <div class="paper-holes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <header>
+        <span class="section-pill">{{ $pillLabel }}</span>
+        <span>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "note" "notes" }}</span>
+      </header>
+
+      {{- range (.Pages.GroupByDate "2006") }}
+      <section class="year-group">
+        <h2>{{ .Key }}</h2>
+        <div>
+          {{- range .Pages.ByDate.Reverse }}
+          <article>
+            <div class="entry-meta">
+              <time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ dateFormat "Jan 2" .Date }}</time>
+              <span>({{ .ReadingTime }} min read)</span>
+              {{- with .GetTerms "blog/categories" }}
+                {{- range first 1 . }}
+              <a href="{{ .RelPermalink }}" class="cat-chip" data-cat="{{ .LinkTitle | urlize }}">{{ .LinkTitle }}</a>
+                {{- end }}
+              {{- end }}
+            </div>
+            <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+            {{- with .Description }}<p>{{ . }}</p>{{ end }}
+          </article>
+          {{- end }}
+        </div>
+      </section>
+      {{- end }}
+    </div>
+
+    {{- partial "blog-tabs.html" (dict "page" . "active" $activeSlug) }}
   </div>
-  <div class="md:col-span-4">
-  {{ range .Pages.ByDate.Reverse }}
-    <article>
-      <h1><a class="text-violet-900 dark:text-violet-100 hover:underline" href="{{.Permalink}}">{{.Title}}</a></h1>
-      <div class="text-2xl font-normal"><time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ dateFormat "Jan 2" .Date }}</time> ({{.ReadingTime}} minutes read)</div>
-      <p>{{ .Description }}</p>
-    </article>
-  {{ end }}
-  </div>
+</section>
 {{ end }}
-</div>
-
-{{end}}

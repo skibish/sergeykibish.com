@@ -1,29 +1,65 @@
-{{define "main" }}
+{{ define "title" }}{{ .Title }}{{ end }}
 
-{{ .Content }}
+{{ define "main" }}
+{{- $sizes := slice "wide" "narrow" "narrow" "wide" "half" "half" "narrow" "wide" "banner" -}}
+{{- $altTones := slice "acid" "xerox" "signal" -}}
+<section class="speaking-wall">
+  <header>
+    <h1>Speaking</h1>
+    <p>{{ .Description }}</p>
+  </header>
 
-<div class="grid grid-cols-1 md:grid-cols-6">
-{{ range (.Pages.GroupByDate "2006") }}
-  <div class="md:col-span-2">
-    <div class="md:sticky md:top-0 text-7xl font-bold">{{ .Key }}</div>
-  </div>
-
-  <div class="md:col-span-4">
-  {{ range .Pages }}
-    <article>
-      <h1 id="{{.File.TranslationBaseName}}">{{ .Title }}</h1>
-      <div class="text-2xl"><time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ if lt now .Date}}[UPCOMING] {{end}} {{ dateFormat "Jan 2" .Date }}</time></div>
-      <div class="text-2xl">
-        {{ .Params.name }}
-        · {{ .Params.city }}, {{ .Params.country }}
-        {{ if isset .Params "website" }} · <a href="{{ .Params.website }}" target="_blank" rel="noopener">Website</a> {{ end }}
-        {{ if isset .Params "video" }} · <a href="{{ .Params.video }}" target="_blank" rel="noopener">Video</a> {{ end }}
-      </div> 
-      {{.Content}}
+  <div class="collage">
+    {{- range $i, $p := .Pages.ByDate.Reverse -}}
+      {{- $size := index $sizes (mod $i (len $sizes)) -}}
+      {{- $vidId := "" -}}
+      {{- with $p.Params.video -}}
+        {{- $u := urls.Parse . -}}
+        {{- $vidId = $u.Query.Get "v" -}}
+        {{- if and (not $vidId) (eq $u.Host "youtu.be") -}}
+          {{- $vidId = strings.TrimPrefix "/" $u.Path -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $tone := index $altTones (mod $i (len $altTones)) -}}
+      {{- if and $vidId (ne (mod $i 7) 6) -}}
+        {{- $tone = "video" -}}
+      {{- end -}}
+      {{- $cityTag := printf "%s '%s" (upper $p.Params.city) (dateFormat "06" $p.Date) -}}
+      {{- if lt now $p.Date -}}
+        {{- $cityTag = printf "UPCOMING · %s" $cityTag -}}
+      {{- end }}
+    <article id="{{ $p.File.TranslationBaseName }}" data-size="{{ $size }}" data-tone="{{ $tone }}">
+      {{- if and (eq $tone "video") $vidId }}
+      <img
+        class="poster-thumb"
+        src="https://i.ytimg.com/vi/{{ $vidId }}/hqdefault.jpg"
+        width="480"
+        height="360"
+        alt=""
+        {{- if lt $i 2 }}
+        fetchpriority="high"
+        {{- else }}
+        loading="lazy"
+        {{- end }}
+        decoding="async"
+      >
+      <div class="poster-scrim" aria-hidden="true"></div>
+      {{- end }}
+      <div class="poster-content">
+        <div class="poster-meta">
+          <span class="city-tag">{{ $cityTag }}</span>
+          <time datetime="{{ dateFormat "2006-01-02" $p.Date }}">{{ dateFormat "Jan 2, 2006" $p.Date }}</time>
+        </div>
+        <h2>{{ $p.Title }}</h2>
+        <div class="poster-venue">{{ $p.Params.name }} · {{ $p.Params.city }}, {{ $p.Params.country }}</div>
+        <div class="poster-body"><p>{{ $p.Content | plainify | truncate 210 }}</p></div>
+        <div class="poster-actions">
+          {{- with $p.Params.video }}<a href="{{ . }}" target="_blank" rel="noopener" class="video-link">▶ Watch Video</a>{{ end }}
+          {{- with $p.Params.website }}<a href="{{ . }}" target="_blank" rel="noopener">Event ↗</a>{{ end }}
+        </div>
+      </div>
     </article>
-  {{ end }}
+    {{- end }}
   </div>
+</section>
 {{ end }}
-
-</div>
-{{end}}

@@ -1,18 +1,37 @@
+{{ define "title" }}{{ .Title }}{{ end }}
+
 {{ define "main" }}
-<h1 class="-mt-9 text-2xl font-bold">{{ replace .Title "Sergey's Blog" "" }}</h1>
+<section class="notebook">
+  <header>
+    <h1>{{ replace .Title "Sergey's Blog" "" | strings.TrimSpace | default .Title }}</h1>
+  </header>
 
-<hr class="mt-3 mb-12"/>
+  <div class="binder" data-cat="all">
+    <div class="sheet">
+      <div class="paper-holes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
 
-<ul class="list-none mb-20">
-  {{ range .Data.Terms.Alphabetical }}
-  <li class="text-2xl my-6">
-    {{- $totalReadingTime := 0 -}}
-    {{- range .Pages -}}
-      {{- $totalReadingTime = add $totalReadingTime .ReadingTime -}}
-    {{- end -}}
+      <header>
+        <span class="section-pill">{{ .Data.Plural | replaceRE "^blog/" "" | title }}</span>
+        <span>{{ len .Data.Terms }} items</span>
+      </header>
 
-    <p><a class="font-bold hover:underline" href="{{ .Page.Permalink }}">#{{ .Page.Title | urlize }}</a> ({{ .Count }} posts, reading time: {{ $totalReadingTime }} minutes)</p>
-  </li>
-  {{ end }}
-</ul>
+      <ul class="terms-list">
+        {{- range .Data.Terms.Alphabetical }}
+          {{- $totalReadingTime := 0 -}}
+          {{- range .Pages }}
+            {{- $totalReadingTime = add $totalReadingTime .ReadingTime -}}
+          {{- end }}
+        <li>
+          <a href="{{ .Page.Permalink }}">#{{ .Page.Title | urlize }}</a>
+          <span>{{ .Count }} {{ cond (eq .Count 1) "post" "posts" }} · {{ $totalReadingTime }} min total</span>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+
+    {{- partial "blog-tabs.html" (dict "page" . "active" "all") }}
+  </div>
+</section>
 {{ end }}

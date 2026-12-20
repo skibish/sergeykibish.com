@@ -1,0 +1,9 @@
+{{- $lang := .Type | default "text" -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+<figure class="codeblock" data-lang="{{ $lang }}">
+  <figcaption>
+    <span>{{ $lang }}</span>
+    <button type="button" class="copy-code" aria-label="Copy {{ $lang }} code">Copy</button>
+  </figcaption>
+  {{ $result.Wrapped }}
+</figure>

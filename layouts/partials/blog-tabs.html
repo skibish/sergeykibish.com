@@ -1,0 +1,21 @@
+{{- $page := .page -}}
+{{- $active := .active | default "all" -}}
+{{- $blogSection := $page.Site.GetPage "/blog" -}}
+{{- $allCount := len $blogSection.RegularPages -}}
+{{- $catTax := index $page.Site.Taxonomies "blog/categories" -}}
+<aside aria-label="Blog categories">
+  <nav aria-label="Category divider tabs">
+    <a href="{{ $blogSection.RelPermalink }}" data-cat="all"{{ if eq $active "all" }} aria-current="page"{{ end }}>
+      All Notes<small>{{ $allCount }}</small>
+    </a>
+    {{- with $catTax }}
+      {{- range $cat := .ByCount }}
+      {{- $slug := $cat.Name | urlize -}}
+      {{- $isCurrent := eq $active $slug }}
+    <a href="{{ $cat.Page.RelPermalink }}" data-cat="{{ $slug }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
+      {{ $cat.Page.Title }}<small>{{ $cat.Count }}</small>
+    </a>
+      {{- end }}
+    {{- end }}
+  </nav>
+</aside>

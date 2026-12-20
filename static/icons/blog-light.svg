@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="blog-light-clip">
+      <rect x="10" y="10" width="492" height="492" rx="80"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#blog-light-clip)">
+    <rect width="512" height="512" fill="#fcfaf2"/>
+    <!-- Subtle ruled paper lines -->
+    <g stroke="#5280b2" stroke-opacity="0.24" stroke-width="6">
+      <line x1="104" y1="132" x2="456" y2="132"/>
+      <line x1="104" y1="220" x2="456" y2="220"/>
+      <line x1="104" y1="308" x2="456" y2="308"/>
+      <line x1="104" y1="396" x2="456" y2="396"/>
+    </g>
+    <!-- Crimson margin line -->
+    <rect x="98" y="0" width="12" height="512" fill="#eb5757"/>
+    <!-- Sunny yellow right-edge binder tab strip -->
+    <rect x="456" y="0" width="56" height="512" fill="#e6b800"/>
+    <!-- Punched binder holes -->
+    <circle cx="54" cy="168" r="24" fill="#d4cbb7" stroke="#2a2722" stroke-opacity="0.45" stroke-width="8"/>
+    <circle cx="54" cy="344" r="24" fill="#d4cbb7" stroke="#2a2722" stroke-opacity="0.45" stroke-width="8"/>
+    <!-- Bold geometric SK monogram -->
+    <g transform="translate(35.8 57.6) scale(0.76)" fill="#1a1b22">
+      <path d="M204 374c-25 0-48-4-68-13l18-48c18 8 36 12 54 12 18 0 27-6 27-16 0-12-13-17-37-23-38-9-64-27-64-67 0-43 34-73 88-73 24 0 46 4 63 12l-18 47c-15-7-31-10-46-10-18 0-27 7-27 16 0 11 12 16 37 22 39 9 64 27 64 68 0 44-34 73-91 73Z"/>
+      <path d="M312 150h58v92l74-92h64l-84 102 90 118h-68l-60-81-16 19v62h-58V150Z"/>
+    </g>
+  </g>
+  <rect x="10" y="10" width="492" height="492" rx="80" fill="none" stroke="#2a2722" stroke-width="20"/>
+</svg>

@@ -1,24 +1,56 @@
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{- with .Description -}}
-<meta name="description" content="{{ . }}"/>
-{{- else -}}
-<meta name="description" content="{{ .Site.Params.Description }}"/>
-{{- end }}
-
-<link rel="icon" href="/icon.ico?v={{ readFile "static/icon.ico" | md5 }}" sizes="32x32">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-{{- $manifest := resources.Get "manifest.json" | resources.ExecuteAsTemplate "manifest.json" . | fingerprint }}
-<link rel="manifest" href="{{ $manifest.RelPermalink }}">
-
-{{- partial "opengraph.html" . -}}
-
-{{- if .Params.canonical -}}
-<link rel="canonical" href="{{.Params.canonical}}" />
+{{- $page := .page -}}
+{{- $world := .world | default "about" -}}
+{{- $knownWorlds := slice "about" "blog" "speaking" "others-say" "music" -}}
+{{- if not (in $knownWorlds $world) -}}
+  {{- $world = "about" -}}
 {{- end -}}
 
-{{- $b := .Site.GetPage "/blog" -}}
+{{- $iconBase := $world -}}
+{{- if eq $world "about" -}}
+  {{- $iconBase = "about-chaos" -}}
+{{- end -}}
+{{- $iconV := strings.Substr (readFile (printf "static/icons/%s-dark.svg" $iconBase) | md5) 0 8 -}}
+
+{{- $themeColorsDark := dict
+  "about" "#07080b"
+  "blog" "#0f1713"
+  "speaking" "#101114"
+  "others-say" "#120e16"
+  "music" "#0b0a0c"
+-}}
+{{- $themeColorsLight := dict
+  "about" "#efeae0"
+  "blog" "#dfd7c5"
+  "speaking" "#d9d5cc"
+  "others-say" "#f9f4ec"
+  "music" "#f3ece0"
+-}}
+{{- $themeDark := index $themeColorsDark $world | default "#07080b" -}}
+{{- $themeLight := index $themeColorsLight $world | default "#efeae0" -}}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+{{- with $page.Description -}}
+<meta name="description" content="{{ . }}"/>
+{{- else -}}
+<meta name="description" content="{{ $page.Site.Params.Description }}"/>
+{{- end }}
+
+<meta name="theme-color" id="theme-color-meta" content="{{ $themeDark }}" data-dark="{{ $themeDark }}" data-light="{{ $themeLight }}">
+
+<link rel="icon" id="favicon-png" type="image/png" sizes="64x64" href="/icons/{{ $iconBase }}-dark.png?v={{ $iconV }}" data-v="{{ $iconV }}">
+<link rel="icon" id="favicon-svg" type="image/svg+xml" href="/icons/{{ $iconBase }}-dark.svg?v={{ $iconV }}" data-v="{{ $iconV }}">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v={{ readFile "static/apple-touch-icon.png" | md5 }}">
+
+{{- $manifest := resources.Get "manifest.json" | resources.ExecuteAsTemplate "manifest.json" $page | fingerprint }}
+<link rel="manifest" href="{{ $manifest.RelPermalink }}">
+
+{{- partial "opengraph.html" $page -}}
+
+{{- if $page.Params.canonical -}}
+<link rel="canonical" href="{{ $page.Params.canonical }}" />
+{{- end -}}
+
+{{- $b := $page.Site.GetPage "/blog" -}}
 {{- $rss := $b.OutputFormats.Get "rss" -}}
 {{- printf `<link rel="%s" type="%s" href="%s" title="%s" />` $rss.Rel $rss.MediaType.Type $rss.Permalink $b.Title | safeHTML -}}

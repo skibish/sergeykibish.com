@@ -26,14 +26,19 @@ good_at:
   - Turning thoughts into actions
   - Finding solutions
 achievements:
-  - title: Principal Engineer (2023 — )
+  - title: Principal Engineer
+    period: "2023 —"
     description: Helping moving things forward and gluing pieces together
-  - title: Solutions Architect (2018 — 2023)
+  - title: Solutions Architect
+    period: "2018 — 2023"
     description: Helping clients solving problems around the globe
-  - title: GDG Riga organizer (2015 — 2019)
+  - title: GDG Riga organizer
+    period: "2015 — 2019"
     description: Organized more than 25 different IT related meetups
-  - title: DevFest Baltics core organizer (2017, 2018)
+  - title: DevFest Baltics core organizer
+    period: "2017, 2018"
     description: One of those who made conferences possible
-  - title: 1st developer in Latvia who spoke publicly about Docker (2015)
+  - title: 1st developer in Latvia who spoke publicly about Docker
+    period: "2015"
     description: At conference “WebConf Riga 2015” talked about Docker and how to use it in development
 ---

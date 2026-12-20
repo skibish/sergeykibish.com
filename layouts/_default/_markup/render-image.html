@@ -1,16 +1,19 @@
-{{/* https://gohugo.io/getting-started/configuration-markup#image-markdown-example */}}
-{{- $u := .Destination }}
-{{- with .Page.Resources.GetMatch .Destination }}
-  {{- $webp := .Process "webp" }}
-  {{- $u = $webp.RelPermalink }}
-{{- end }}
-
-<div>
+{{- $u := .Destination -}}
+{{- $w := "" -}}
+{{- $h := "" -}}
+{{- with .Page.Resources.GetMatch .Destination -}}
+  {{- $webp := .Process "webp" -}}
+  {{- $u = $webp.RelPermalink -}}
+  {{- $w = $webp.Width -}}
+  {{- $h = $webp.Height -}}
+{{- end -}}
+<figure>
   <img
     src="{{ $u | safeURL }}"
     alt="{{ .Text }}"
-    decoding="auto"
+    {{- if and $w $h }} width="{{ $w }}" height="{{ $h }}"{{ end }}
+    decoding="async"
     loading="lazy"
-  />
-  <p><em>{{ .Text }}</em></p>
-</div>
+  >
+  {{- with .Text }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

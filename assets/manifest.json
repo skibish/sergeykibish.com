@@ -1,8 +1,11 @@
 {
   "name": "{{ .Param "author.name" }}",
+  "short_name": "SK",
   "display": "standalone",
   "orientation": "portrait",
   "start_url": "/",
+  "theme_color": "#07080b",
+  "background_color": "#07080b",
   "icons": [
     {
       "src": "/icon-192.png",

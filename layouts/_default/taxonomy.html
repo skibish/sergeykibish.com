@@ -1,18 +1,47 @@
-{{define "main" }}
-<h1 class="-mt-9 text-2xl font-bold"><a class="font-bold hover:underline" href="{{ .Section | absURL }}">{{ replace .Section "blog/" "" | title }}</a> / #{{ .Title | urlize }}</h1>
+{{ define "title" }}#{{ .Title | urlize }} — Sergey's Blog{{ end }}
 
-<hr class="mt-3 mb-12"/>
+{{ define "main" }}
+{{- $slug := .Title | urlize -}}
+{{- $isCat := eq .Data.Plural "blog/categories" -}}
+{{- $activeSlug := cond $isCat $slug "all" -}}
+{{- $blogSection := .Site.GetPage "/blog" -}}
+<section class="notebook">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p><a href="{{ .Section | absURL }}">{{ replace .Section "blog/" "" | title }}</a></p>
+  </header>
 
-{{ range (.Pages.GroupByDate "2006") }}
-  <h1 class="text-4xl md:text-9xl font-bold my-6">{{ .Key }}</h1>
-  <ul class="list-none mb-20">
-    {{ range .Pages.ByDate.Reverse }}
-    <li class="text-2xl my-6">
-      <a class="font-bold hover:underline" href="{{.Permalink}}">{{.Title}}</a>
-      <p>{{ dateFormat "Jan 2" .Date }} ({{.ReadingTime}} minutes read)</p>
-    </li>
-    {{ end }}
-  </ul>
-{{ end }}
+  <div class="binder" data-cat="{{ $activeSlug }}">
+    <div class="sheet">
+      <div class="paper-holes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
 
+      <header>
+        <span class="section-pill">{{ cond $isCat .Title (printf "#%s" $slug) }}</span>
+        <span>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "note" "notes" }}</span>
+      </header>
+
+      {{- range (.Pages.GroupByDate "2006") }}
+      <section class="year-group">
+        <h2>{{ .Key }}</h2>
+        <div>
+          {{- range .Pages.ByDate.Reverse }}
+          <article>
+            <div class="entry-meta">
+              <time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ dateFormat "Jan 2" .Date }}</time>
+              <span>({{ .ReadingTime }} min read)</span>
+            </div>
+            <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+            {{- with .Description }}<p>{{ . }}</p>{{ end }}
+          </article>
+          {{- end }}
+        </div>
+      </section>
+      {{- end }}
+    </div>
+
+    {{- partial "blog-tabs.html" (dict "page" . "active" $activeSlug) }}
+  </div>
+</section>
 {{ end }}

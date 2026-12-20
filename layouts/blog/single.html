@@ -1,70 +1,96 @@
-{{define "title"}}Sergey's Blog: {{ .Title }}{{end}}
+{{ define "title" }}Sergey's Blog: {{ .Title }}{{ end }}
 
-{{define "main"}}
-<article class="-mt-9">
-  <h1 class="text-2xl font-bold">{{ .Title }}</h1>
-  <div class="mb-3">
-    <time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ dateFormat "Jan 2, 2006" .Date }}</time>
-    (
-      {{- .ReadingTime }} minutes to read
-      {{- with .Params.Canonical -}}
-        {{- $url := urls.Parse . -}}
-        , first time published on <a href="{{ . }}" rel="noopener noreferrer" target="_blank">{{$url.Host}}</a>
-      {{- end -}}
-    )
-  </div>
-  {{ $categories := "blog/categories" }}
-  {{- if .Param $categories -}}
-    {{- .Scratch.Set "termTitle" "Categories:" -}}
-    {{- .Scratch.Set "termsSelector" "blog/categories" -}}
-    {{- partial "terms-list-inline.html" . -}}
-  {{- end -}}
-  {{ $tags := "blog/tags" }}
-  {{- if .Param $tags -}}
-    {{- .Scratch.Set "termTitle" "Tags:" -}}
-    {{- .Scratch.Set "termsSelector" "blog/tags" -}}
-    {{- partial "terms-list-inline.html" . -}}
-  {{- end -}}
+{{ define "main" }}
+{{- $activeSlug := "all" -}}
+{{- $activeLabel := "All Notes" -}}
+{{- with (.GetTerms "blog/categories") -}}
+  {{- $first := index . 0 -}}
+  {{- $activeSlug = $first.LinkTitle | urlize -}}
+  {{- $activeLabel = $first.LinkTitle -}}
+{{- end -}}
+{{- $blogSection := .Site.GetPage "/blog" -}}
+<section class="notebook">
+  <div class="binder" data-cat="{{ $activeSlug }}">
+    <div class="sheet">
+      <div class="paper-holes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
 
-  <hr class="mt-3 mb-12"/>
+      <header>
+        <a href="{{ $blogSection.RelPermalink }}" class="back-link">← Back to Notes</a>
+        <span class="section-pill">{{ $activeLabel }}</span>
+      </header>
 
-  <div class="max-w-screen-md mx-auto">
-    {{ .Content }}
+      <article class="post">
+        <header>
+          <div class="post-meta">
+            <div>
+              <time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ dateFormat "Jan 2, 2006" .Date }}</time>
+              · {{ .ReadingTime }} min read
+              {{- with .Params.Canonical -}}
+                {{- $url := urls.Parse . -}}
+                · first published on <a href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ $url.Host }}</a>
+              {{- end }}
+            </div>
+            {{- if .Param "blog/categories" -}}
+              {{- .Scratch.Set "termTitle" "Categories:" -}}
+              {{- .Scratch.Set "termsSelector" "blog/categories" -}}
+              {{- partial "terms-list-inline.html" . -}}
+            {{- end -}}
+            {{- if .Param "blog/tags" -}}
+              {{- .Scratch.Set "termTitle" "Tags:" -}}
+              {{- .Scratch.Set "termsSelector" "blog/tags" -}}
+              {{- partial "terms-list-inline.html" . -}}
+            {{- end -}}
+          </div>
+          <h1>{{ .Title }}</h1>
+        </header>
 
-    <div class="border-4 border-yellow-700 dark:border-yellow-300 rounded p-9">✨ If you found this post helpful and want to say "Thank you! 💖", <a href="https://www.buymeacoffee.com/skibish" target="_blank">you can treat me with a cup of tea.</a></div>
+        <div class="prose">
+          {{ .Content }}
+        </div>
 
-    <div class="flex justify-between my-12">
-      {{- with .PrevInSection -}}
-      <a class="btn" href="{{.Permalink}}" >Previous</a>
-      {{- end -}}
-      {{- with .NextInSection -}}
-      <a class="btn" href="{{.Permalink}}" >Next</a>
-      {{- end -}}
+        <aside class="tea-callout">
+          If you found this post helpful and want to say "Thank you!", <a href="https://www.buymeacoffee.com/skibish" target="_blank" rel="noopener">you can treat me with a cup of tea.</a>
+        </aside>
+
+        <nav class="post-pager" aria-label="Post pagination">
+          {{- with .PrevInSection }}
+          <a href="{{ .Permalink }}" rel="prev">
+            <span>← Earlier note</span>
+            <strong>{{ .Title }}</strong>
+          </a>
+          {{- else }}
+          <span aria-hidden="true"></span>
+          {{- end }}
+          {{- with .NextInSection }}
+          <a href="{{ .Permalink }}" rel="next">
+            <span>Next note →</span>
+            <strong>{{ .Title }}</strong>
+          </a>
+          {{- end }}
+        </nav>
+
+        <script src="https://giscus.app/client.js"
+          data-repo="skibish/sergeykibish.com"
+          data-repo-id="MDEwOlJlcG9zaXRvcnk5ODEwNDQyNw=="
+          data-category="Comments"
+          data-category-id="DIC_kwDOBdj0a84CaP86"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </article>
     </div>
 
-    <script src="https://giscus.app/client.js"
-        data-repo="skibish/sergeykibish.com"
-        data-repo-id="MDEwOlJlcG9zaXRvcnk5ODEwNDQyNw=="
-        data-category="Comments"
-        data-category-id="DIC_kwDOBdj0a84CaP86"
-        data-mapping="pathname"
-        data-strict="1"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
-    </script>
-
+    {{- partial "blog-tabs.html" (dict "page" . "active" $activeSlug) }}
   </div>
-</article>
-{{end}}
-
-{{define "scripts"}}
-<script defer>
-  document.querySelectorAll('.footnote-backref').forEach(el => el.text = '[return]');
-</script>
-{{end}}
+</section>
+{{ end }}

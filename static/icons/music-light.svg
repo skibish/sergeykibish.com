@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="music-light-clip">
+      <rect x="10" y="10" width="492" height="492" rx="80"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#music-light-clip)">
+    <rect width="512" height="512" fill="#f3ece0"/>
+    <!-- Bold crimson gig-bill header block -->
+    <rect x="0" y="36" width="512" height="78" fill="#be160c"/>
+    <!-- Heavy ink screenprint bottom rule -->
+    <rect x="0" y="426" width="512" height="36" fill="#0f0d0c"/>
+    <!-- Bold geometric SK monogram -->
+    <g transform="translate(-51.8 24.0) scale(0.95)" fill="#0f0d0c">
+      <path d="M204 374c-25 0-48-4-68-13l18-48c18 8 36 12 54 12 18 0 27-6 27-16 0-12-13-17-37-23-38-9-64-27-64-67 0-43 34-73 88-73 24 0 46 4 63 12l-18 47c-15-7-31-10-46-10-18 0-27 7-27 16 0 11 12 16 37 22 39 9 64 27 64 68 0 44-34 73-91 73Z"/>
+      <path d="M312 150h58v92l74-92h64l-84 102 90 118h-68l-60-81-16 19v62h-58V150Z"/>
+    </g>
+  </g>
+  <rect x="10" y="10" width="492" height="492" rx="80" fill="none" stroke="#0f0d0c" stroke-width="18"/>
+</svg>

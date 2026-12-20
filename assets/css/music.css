@@ -1,0 +1,185 @@
+/* ==========================================================================
+   WORLD 5: MUSIC — Full-Bleed Screenprint Gig Bill (Expandable Deck)
+   ========================================================================== */
+@keyframes drawerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@layer components {
+  section.music-bill {
+    @apply mx-auto px-5 pt-7 pb-14;
+    max-width: 1260px;
+  }
+
+  section.music-bill > header {
+    @apply pt-1 pb-4;
+    border-bottom: 6px solid var(--border);
+  }
+
+  section.music-bill > header p {
+    @apply m-0;
+    font-size: clamp(1.06rem, 1.8vw, 1.3rem);
+    color: var(--ink-muted);
+  }
+
+  section.music-bill > ol {
+    @apply m-0 list-none p-0;
+    border-bottom: 6px solid var(--border);
+  }
+
+  section.music-bill > ol > li {
+    border-bottom: 2.5px solid var(--border-soft);
+  }
+
+  section.music-bill > ol > li:last-child {
+    border-bottom: 0;
+  }
+
+  button.music-select {
+    @apply grid w-full items-center gap-5 border-0 bg-transparent px-2 py-5 text-left;
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+    transition: background 0.14s ease, color 0.14s ease, padding 0.14s ease;
+  }
+
+  button.music-select:hover {
+    background: var(--surface);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  li[data-open="true"] > button.music-select {
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  button.music-select .bill-num {
+    @apply font-bold;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  button.music-select .bill-title {
+    @apply uppercase leading-none;
+    font-family: var(--font-anton);
+    font-size: clamp(1.85rem, 5.2vw, 4.1rem);
+    letter-spacing: 0.015em;
+  }
+
+  button.music-select .bill-action {
+    @apply whitespace-nowrap px-3 py-1.5 font-bold uppercase;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    border: 2px solid currentColor;
+  }
+
+  /* Expanded Soundcheck Drawer (lazy-loaded player iframe) */
+  .bill-drawer {
+    @apply grid items-center gap-8 px-6 pt-7 pb-8;
+    grid-template-columns: 240px minmax(0, 1fr);
+    background: var(--surface);
+    border-left: 5px solid var(--accent);
+    animation: drawerFadeIn 0.28s ease-out;
+  }
+
+  .bill-drawer[hidden] {
+    display: none;
+  }
+
+  .bill-drawer img {
+    @apply aspect-square w-full object-cover;
+    border: 3px solid var(--border);
+  }
+
+  .drawer-controls {
+    @apply flex min-w-0 flex-col gap-3.5;
+  }
+
+  .player-switch {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .player-switch button {
+    @apply px-3.5 py-1.5 font-bold uppercase;
+    border: 2px solid var(--border-soft);
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .player-switch button:hover {
+    border-color: var(--accent);
+  }
+
+  .player-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .embed-slot {
+    @apply overflow-hidden;
+    background: #0a090c;
+    border: 2px solid var(--border-soft);
+    min-height: 76px;
+  }
+
+  .embed-slot iframe {
+    @apply block w-full border-0;
+  }
+
+  .stream-links {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .stream-links a {
+    @apply px-2.5 py-1 font-bold uppercase no-underline;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    border: 1.5px solid var(--border-soft);
+  }
+
+  .stream-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bill-drawer {
+    animation: none !important;
+  }
+}
+
+/* Tablet & Mobile */
+@media (max-width: 820px) {
+  section.music-bill {
+    @apply px-3.5 pt-5 pb-10;
+  }
+
+  button.music-select {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding: 1rem 0.25rem;
+  }
+
+  button.music-select .bill-action {
+    @apply px-2 py-1;
+    font-size: 0.62rem;
+  }
+
+  .bill-drawer {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .bill-drawer img {
+    @apply mx-auto;
+    max-width: 240px;
+  }
+}

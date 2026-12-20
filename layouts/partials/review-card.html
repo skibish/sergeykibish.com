@@ -1,0 +1,25 @@
+{{- $p := .page -}}
+{{- $spread := .spread | default "" -}}
+{{- $id := $p.File.TranslationBaseName -}}
+{{- $byline := printf "<strong>%s</strong><span>%s @ %s</span>" (htmlEscape $p.Params.name) (htmlEscape $p.Title) (htmlEscape $p.Params.company) | safeHTML -}}
+<article id="{{ $id }}"{{ with $spread }} data-spread="{{ . }}"{{ end }} class="scroll-target">
+  {{- if eq $spread "inverted" }}
+  <div>
+    <blockquote cite="#{{ $id }}">“{{ $p.Params.quote }}”</blockquote>
+    <div>
+      <div>{{ $p.Content }}</div>
+      <div class="byline">{{ $byline }}</div>
+    </div>
+  </div>
+  {{- else if eq $spread "hero" }}
+  <blockquote cite="#{{ $id }}">“{{ $p.Params.quote }}”</blockquote>
+  <div class="hero-grid">
+    <div class="byline">{{ $byline }}</div>
+    <div>{{ $p.Content }}</div>
+  </div>
+  {{- else }}
+  <blockquote cite="#{{ $id }}">“{{ $p.Params.quote }}”</blockquote>
+  <div>{{ $p.Content }}</div>
+  <div class="byline">{{ $byline }}</div>
+  {{- end }}
+</article>

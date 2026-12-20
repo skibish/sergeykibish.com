@@ -1,6 +1,24 @@
+{{- $world := .world | default "about" -}}
+{{- $fontQuery := "family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fira+Code:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800" -}}
+{{- if eq $world "blog" -}}
+  {{- $fontQuery = printf "%s&family=Shantell+Sans:wght@500;700;800" $fontQuery -}}
+{{- else if eq $world "speaking" -}}
+  {{- $fontQuery = printf "%s&family=Permanent+Marker" $fontQuery -}}
+{{- else if eq $world "music" -}}
+  {{- $fontQuery = printf "%s&family=Anton" $fontQuery -}}
+{{- end -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+{{- if eq $world "speaking" }}
+<link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+{{- end }}
+{{ printf `<link href="https://fonts.googleapis.com/css2?%s&display=swap" rel="stylesheet">` $fontQuery | safeHTML }}
+
+{{- $bDark := (resources.Get "img/craft/burlap-dark.jpg").Fill "280x280 webp q74" | fingerprint -}}
+{{- $bLight := (resources.Get "img/craft/burlap-light.jpg").Fill "280x280 webp q74" | fingerprint -}}
+{{- $denim := (resources.Get "img/craft/twill-denim.jpg").Fill "240x240 webp q78" | fingerprint -}}
+{{- $wool := (resources.Get "img/craft/wool-terracotta.jpg").Fill "240x240 webp q78" | fingerprint -}}
+<style>:root{--tex-burlap-dark:url('{{ $bDark.RelPermalink }}');--tex-burlap-light:url('{{ $bLight.RelPermalink }}');--tex-twill-denim:url('{{ $denim.RelPermalink }}');--tex-wool-terracotta:url('{{ $wool.RelPermalink }}')}</style>
 
 {{- with resources.Get "tailwind.css" -}}
   {{- $opts := dict "minify" (not hugo.IsDevelopment) -}}

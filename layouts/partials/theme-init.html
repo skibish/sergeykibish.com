@@ -1,0 +1,29 @@
+<script>
+  (function () {
+    var pref = 'auto';
+    var calm = false;
+    try {
+      var saved = localStorage.getItem('sk-theme');
+      if (saved === 'light' || saved === 'dark' || saved === 'auto') pref = saved;
+      if (localStorage.getItem('sk-chaos-sorted') === '1') {
+        calm = true;
+        document.documentElement.dataset.calm = 'true';
+      }
+    } catch (_) {}
+    var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var theme = dark ? 'dark' : 'light';
+    var html = document.documentElement;
+    html.dataset.theme = theme;
+    html.dataset.themePref = pref;
+
+    var meta = document.getElementById('theme-color-meta');
+    if (meta) meta.content = dark ? (meta.dataset.dark || meta.content) : (meta.dataset.light || meta.content);
+
+    var world = html.dataset.world || 'about';
+    var iconKey = (world === 'about' ? 'about-' + (calm ? 'calm' : 'chaos') : world) + '-' + theme;
+    var png = document.getElementById('favicon-png');
+    var svg = document.getElementById('favicon-svg');
+    if (png) png.href = '/icons/' + iconKey + '.png?v=' + (png.dataset.v || '1');
+    if (svg) svg.href = '/icons/' + iconKey + '.svg?v=' + (svg.dataset.v || '1');
+  })();
+</script>

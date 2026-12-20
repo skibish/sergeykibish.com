@@ -1,0 +1,220 @@
+/* ==========================================================================
+   WORLD 4: OTHERS SAY — Monumental Print Broadsheet (Zero Repeating Cards)
+   ========================================================================== */
+@layer components {
+  section.broadsheet {
+    @apply mx-auto px-5 pt-8 pb-14;
+    max-width: 1260px;
+  }
+
+  section.broadsheet > header {
+    @apply flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 py-6;
+    border-top: 8px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  section.broadsheet > header h1 {
+    @apply m-0 font-extrabold;
+    font-family: var(--font-display);
+    font-size: clamp(2.9rem, 8.6vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  section.broadsheet > header p {
+    @apply m-0;
+    font-size: clamp(1rem, 1.7vw, 1.24rem);
+    color: var(--ink-muted);
+    max-width: 34ch;
+  }
+
+  .byline strong {
+    @apply block font-extrabold;
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+  }
+
+  .byline span {
+    @apply mt-0.5 block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  /* Spread 1: Monumental Hero Pull-Quote */
+  article[data-spread="hero"] {
+    @apply relative overflow-hidden py-12;
+    border-bottom: 2.5px solid var(--border-soft);
+  }
+
+  article[data-spread="hero"]::before {
+    content: "“";
+    @apply pointer-events-none absolute select-none font-extrabold;
+    top: 0.04em;
+    left: -0.02em;
+    font-family: var(--font-display);
+    font-size: clamp(10rem, 22vw, 18rem);
+    line-height: 0.78;
+    color: var(--accent);
+    opacity: 0.14;
+  }
+
+  article[data-spread="hero"] blockquote {
+    @apply relative z-1 m-0 mb-8 font-extrabold;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 4.2vw, 3.5rem);
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    max-width: 24ch;
+  }
+
+  .hero-grid {
+    @apply relative z-1 grid items-start gap-8;
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .hero-grid p {
+    @apply m-0 mb-3;
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  .hero-grid p:last-child {
+    @apply mb-0;
+  }
+
+  /* Spread 2: Full-Bleed Inverted Accent Band */
+  article[data-spread="inverted"] {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 3.5rem 1.25rem;
+  }
+
+  article[data-spread="inverted"] + article[data-spread="inverted"] {
+    border-top: 2px solid rgba(0, 0, 0, 0.16);
+  }
+
+  article[data-spread="inverted"] > div {
+    @apply mx-auto grid items-center gap-10;
+    max-width: 1260px;
+    grid-template-columns: 1.35fr 0.65fr;
+  }
+
+  article[data-spread="inverted"] blockquote {
+    @apply m-0 font-extrabold;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  article[data-spread="inverted"] p {
+    @apply m-0 mb-4;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    opacity: 0.94;
+  }
+
+  article[data-spread="inverted"] .byline span {
+    color: inherit;
+    opacity: 0.88;
+  }
+
+  /* Spread 3: Two-Column Newspaper Press Pair */
+  div[data-spread="pair"] {
+    @apply grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2.5px solid var(--border-soft);
+  }
+
+  div[data-spread="pair"] > article {
+    @apply py-11 pr-10;
+  }
+
+  div[data-spread="pair"] > article:last-child {
+    @apply py-11 pr-0 pl-10;
+    border-left: 2px solid var(--border-soft);
+  }
+
+  div[data-spread="pair"] > article:only-child {
+    @apply pl-0 border-l-0;
+    grid-column: span 2;
+  }
+
+  div[data-spread="pair"] blockquote {
+    @apply m-0 mb-5 font-extrabold;
+    font-family: var(--font-display);
+    font-size: clamp(1.38rem, 2.4vw, 1.98rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  div[data-spread="pair"] p {
+    @apply m-0 mb-4;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  /* Spread 4: Monograph Feature Closer */
+  article[data-spread="monograph"] {
+    @apply py-12;
+    border-bottom: 2.5px solid var(--border-soft);
+  }
+
+  article[data-spread="monograph"] blockquote {
+    @apply m-0 mb-5 font-extrabold;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 28ch;
+  }
+
+  article[data-spread="monograph"] p {
+    @apply m-0 mb-4;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  .scroll-target {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* Tablet & Mobile */
+@media (max-width: 900px) {
+  .hero-grid,
+  article[data-spread="inverted"] > div,
+  div[data-spread="pair"] {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  div[data-spread="pair"] > article,
+  div[data-spread="pair"] > article:last-child {
+    @apply px-0 py-8;
+    border-left: 0;
+    border-bottom: 2px solid var(--border-soft);
+  }
+
+  div[data-spread="pair"] > article:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  section.broadsheet {
+    @apply px-3.5 pt-6 pb-10;
+  }
+
+  article[data-spread="inverted"] {
+    padding: 2.5rem 1rem;
+  }
+}

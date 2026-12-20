@@ -1,0 +1,435 @@
+/* ==========================================================================
+   DESIGN TOKENS — Per-world Display-P3 Light & Dark Palettes
+   ========================================================================== */
+/* Metric-matched fallback avoids font-swap CLS on About/body copy */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 105%;
+  ascent-override: 95%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Shantell Sans', cursive, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-marker: 'Permanent Marker', 'Shantell Sans', cursive;
+  --font-anton: 'Anton', 'Bricolage Grotesque', sans-serif;
+
+  /* Blog binder category divider colors */
+  --tab-all: #e6b800;
+  --tab-how-tos: #c81e36;
+  --tab-observations: #ff7f11;
+  --tab-side-projects: #f5b700;
+  --tab-talk-transcriptions: #00c48c;
+  --tab-software-craftsmanship: #00b4d8;
+  --tab-research: #2563ff;
+  --tab-philosophical: #7e22ce;
+  --tab-default: #7a869a;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  :root {
+    --tab-all: color(display-p3 0.95 0.74 0.02);
+    --tab-how-tos: color(display-p3 0.78 0.11 0.21);
+    --tab-observations: color(display-p3 1 0.49 0.04);
+    --tab-side-projects: color(display-p3 1 0.76 0.02);
+    --tab-talk-transcriptions: color(display-p3 0 0.84 0.56);
+    --tab-software-craftsmanship: color(display-p3 0 0.76 0.92);
+    --tab-research: color(display-p3 0.16 0.38 1);
+    --tab-philosophical: color(display-p3 0.50 0.14 0.80);
+  }
+}
+
+/* --- ABOUT: "The Signal Surface" --- */
+html[data-world="about"][data-theme="dark"] {
+  --bg: #07080b;
+  --seam-bg: #07080b;
+  --surface: rgba(12, 14, 20, 0.78);
+  --surface-2: rgba(20, 24, 34, 0.88);
+  --ink: #f1ede6;
+  --ink-muted: #969aa6;
+  --border: rgba(241, 237, 230, 0.22);
+  --border-soft: rgba(241, 237, 230, 0.13);
+  --accent: #2ec4ff;
+  --accent-chaos: #ff3b24;
+  --accent-ink: #051018;
+  --foil-grad: linear-gradient(180deg, rgba(46, 196, 255, 0.85) 0%, rgba(168, 142, 255, 0.6) 50%, rgba(96, 240, 218, 0.75) 100%);
+  --foil-grad-h: linear-gradient(90deg, rgba(46, 196, 255, 0.85) 0%, rgba(168, 142, 255, 0.6) 50%, rgba(96, 240, 218, 0.75) 100%);
+  --nav-bg: rgba(7, 8, 11, 0.94);
+  --nav-border: rgba(241, 237, 230, 0.11);
+  --shadow-color: rgba(0, 0, 0, 0.6);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="about"][data-theme="dark"] {
+    --accent: color(display-p3 0.16 0.77 1);
+    --accent-chaos: color(display-p3 0.99 0.23 0.14);
+    --foil-grad: linear-gradient(180deg, color(display-p3 0.16 0.77 1 / 0.9) 0%, color(display-p3 0.66 0.56 1 / 0.65) 50%, color(display-p3 0.34 0.95 0.85 / 0.8) 100%);
+    --foil-grad-h: linear-gradient(90deg, color(display-p3 0.16 0.77 1 / 0.9) 0%, color(display-p3 0.66 0.56 1 / 0.65) 50%, color(display-p3 0.34 0.95 0.85 / 0.8) 100%);
+  }
+}
+
+html[data-world="about"][data-theme="light"] {
+  --bg: #efeae0;
+  --seam-bg: #efeae0;
+  --surface: rgba(249, 246, 239, 0.82);
+  --surface-2: rgba(232, 226, 214, 0.92);
+  --ink: #111216;
+  --ink-muted: #565863;
+  --border: rgba(17, 18, 22, 0.26);
+  --border-soft: rgba(17, 18, 22, 0.15);
+  --accent: #0f56ff;
+  --accent-chaos: #dc2a16;
+  --accent-ink: #ffffff;
+  --foil-grad: linear-gradient(180deg, rgba(15, 86, 255, 0.85) 0%, rgba(102, 74, 226, 0.65) 52%, rgba(12, 168, 178, 0.78) 100%);
+  --foil-grad-h: linear-gradient(90deg, rgba(15, 86, 255, 0.85) 0%, rgba(102, 74, 226, 0.65) 52%, rgba(12, 168, 178, 0.78) 100%);
+  --nav-bg: rgba(239, 234, 224, 0.94);
+  --nav-border: rgba(17, 18, 22, 0.13);
+  --shadow-color: rgba(20, 18, 14, 0.12);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="about"][data-theme="light"] {
+    --accent: color(display-p3 0.06 0.34 1);
+    --accent-chaos: color(display-p3 0.86 0.16 0.08);
+    --foil-grad: linear-gradient(180deg, color(display-p3 0.06 0.34 1 / 0.88) 0%, color(display-p3 0.40 0.28 0.90 / 0.68) 52%, color(display-p3 0.04 0.66 0.72 / 0.82) 100%);
+    --foil-grad-h: linear-gradient(90deg, color(display-p3 0.06 0.34 1 / 0.88) 0%, color(display-p3 0.40 0.28 0.90 / 0.68) 52%, color(display-p3 0.04 0.66 0.72 / 0.82) 100%);
+  }
+}
+
+/* --- BLOG: Loose-Leaf Field Binder --- */
+html[data-world="blog"][data-theme="light"] {
+  --bg: #dfd7c5;
+  --seam-bg: #dfd7c5;
+  --desk-dot: rgba(45, 36, 24, 0.11);
+  --surface: #fcfaf2;
+  --surface-2: #f4efe0;
+  --ink: #1a1b22;
+  --ink-muted: #585a68;
+  --border: #2a2722;
+  --border-soft: rgba(26, 27, 34, 0.16);
+  --paper-line: rgba(82, 128, 178, 0.18);
+  --margin-line: rgba(235, 87, 87, 0.48);
+  --hole-bg: #d4cbb7;
+  --hole-ring: rgba(42, 39, 34, 0.24);
+  --accent: #d92b20;
+  --accent-2: #1d4ed8;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(252, 250, 242, 0.94);
+  --nav-border: rgba(26, 27, 34, 0.18);
+  --code-bg: #1c1b18;
+  --code-header-bg: #25231f;
+  --code-border: #2a2722;
+  --code-ink: #ece6da;
+  --table-bg: #fffdf7;
+  --table-head-bg: #f2ebd9;
+  --table-stripe: rgba(42, 39, 34, 0.035);
+  --shadow-color: rgba(40, 30, 15, 0.26);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="blog"][data-theme="light"] {
+    --accent: color(display-p3 0.88 0.18 0.14);
+    --accent-2: color(display-p3 0.14 0.35 1);
+  }
+}
+
+html[data-world="blog"][data-theme="dark"] {
+  --bg: #0f1713;
+  --seam-bg: #0f1713;
+  --desk-dot: rgba(214, 232, 218, 0.065);
+  --surface: #17221d;
+  --surface-2: #1e2d26;
+  --ink: #f3ecdf;
+  --ink-muted: #a8b8ae;
+  --border: #44594d;
+  --border-soft: rgba(230, 224, 206, 0.16);
+  --paper-line: rgba(176, 204, 186, 0.14);
+  --margin-line: rgba(232, 122, 86, 0.44);
+  --hole-bg: #0c1310;
+  --hole-ring: rgba(230, 224, 206, 0.16);
+  --accent: #f4b429;
+  --accent-2: #ff8b66;
+  --accent-ink: #121814;
+  --nav-bg: rgba(21, 31, 26, 0.95);
+  --nav-border: rgba(230, 224, 206, 0.16);
+  --code-bg: #101714;
+  --code-header-bg: #16201b;
+  --code-border: rgba(230, 224, 206, 0.18);
+  --code-ink: #ece6da;
+  --table-bg: #131d19;
+  --table-head-bg: #1c2a24;
+  --table-stripe: rgba(243, 236, 223, 0.035);
+  --shadow-color: rgba(4, 10, 7, 0.62);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="blog"][data-theme="dark"] {
+    --accent: color(display-p3 0.96 0.72 0.14);
+    --accent-2: color(display-p3 1 0.54 0.38);
+  }
+}
+
+/* --- SPEAKING: Berlin Kreuzberg Wheatpaste Wall --- */
+html[data-world="speaking"][data-theme="light"] {
+  --bg: #d9d5cc;
+  --seam-bg: #d9d5cc;
+  --wall-grain: rgba(20, 18, 16, 0.055);
+  --surface: #fffdf6;
+  --surface-2: #ede8da;
+  --ink: #0b0b0e;
+  --ink-muted: #403f48;
+  --border: #0b0b0e;
+  --border-soft: rgba(11, 11, 14, 0.22);
+  --accent: #e01622;
+  --accent-2: #ffe600;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(217, 213, 204, 0.94);
+  --nav-border: #0b0b0e;
+  --shadow-color: #0b0b0e;
+  --tape-bg: rgba(255, 244, 185, 0.85);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="speaking"][data-theme="light"] {
+    --accent: color(display-p3 0.90 0.08 0.13);
+    --accent-2: color(display-p3 1 0.90 0);
+  }
+}
+
+html[data-world="speaking"][data-theme="dark"] {
+  --bg: #101114;
+  --seam-bg: #101114;
+  --wall-grain: rgba(255, 255, 255, 0.045);
+  --surface: #181a20;
+  --surface-2: #22252e;
+  --ink: #f6f4ee;
+  --ink-muted: #aeb0be;
+  --border: #f6f4ee;
+  --border-soft: rgba(246, 244, 238, 0.2);
+  --accent: #c7ff0d;
+  --accent-2: #d91c3a;
+  --accent-ink: #0a0b0e;
+  --nav-bg: rgba(16, 17, 20, 0.94);
+  --nav-border: rgba(246, 244, 238, 0.28);
+  --shadow-color: rgba(199, 255, 13, 0.85);
+  --tape-bg: rgba(246, 244, 238, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="speaking"][data-theme="dark"] {
+    --accent: color(display-p3 0.78 1 0.05);
+    --accent-2: color(display-p3 0.88 0.11 0.24);
+    --shadow-color: color(display-p3 0.78 1 0.05 / 0.8);
+  }
+}
+
+/* --- OTHERS SAY: Monumental Print Broadsheet --- */
+html[data-world="others-say"][data-theme="light"] {
+  --bg: #f9f4ec;
+  --seam-bg: #f9f4ec;
+  --surface: #fffdf9;
+  --surface-2: #efe7da;
+  --ink: #161113;
+  --ink-muted: #544648;
+  --border: #161113;
+  --border-soft: rgba(22, 17, 19, 0.2);
+  --accent: #b80c72;
+  --accent-2: #007d50;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(249, 244, 236, 0.94);
+  --nav-border: #161113;
+  --shadow-color: rgba(22, 17, 19, 0.14);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="others-say"][data-theme="light"] {
+    --accent: color(display-p3 0.75 0.05 0.45);
+    --accent-2: color(display-p3 0 0.50 0.32);
+  }
+}
+
+html[data-world="others-say"][data-theme="dark"] {
+  --bg: #120e16;
+  --seam-bg: #120e16;
+  --surface: #1b1622;
+  --surface-2: #251e2e;
+  --ink: #faf3ea;
+  --ink-muted: #b8a8be;
+  --border: rgba(250, 243, 234, 0.34);
+  --border-soft: rgba(250, 243, 234, 0.16);
+  --accent: #ff4dc2;
+  --accent-2: #ffc726;
+  --accent-ink: #160a14;
+  --nav-bg: rgba(18, 14, 22, 0.94);
+  --nav-border: rgba(250, 243, 234, 0.2);
+  --shadow-color: rgba(0, 0, 0, 0.55);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="others-say"][data-theme="dark"] {
+    --accent: color(display-p3 1 0.30 0.76);
+    --accent-2: color(display-p3 1 0.78 0.15);
+  }
+}
+
+/* --- MUSIC: Full-Bleed Screenprint Gig Bill + Per-Record Palettes --- */
+html[data-world="music"][data-theme="dark"] {
+  --bg: #0b0a0c;
+  --seam-bg: #0b0a0c;
+  --surface: #141216;
+  --surface-2: #1f1b22;
+  --ink: #f7f0e0;
+  --ink-muted: #b9ae98;
+  --border: #f7f0e0;
+  --border-soft: rgba(247, 240, 224, 0.24);
+  --accent: #c9180e;
+  --accent-2: #f7f0e0;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(11, 10, 12, 0.94);
+  --nav-border: rgba(247, 240, 224, 0.24);
+  --shadow-color: #c9180e;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-theme="dark"] {
+    --accent: color(display-p3 0.80 0.09 0.05);
+  }
+}
+
+html[data-world="music"][data-theme="light"] {
+  --bg: #f3ece0;
+  --seam-bg: #f3ece0;
+  --surface: #ebe1d0;
+  --surface-2: #dfd2bc;
+  --ink: #0f0d0c;
+  --ink-muted: #50463d;
+  --border: #0f0d0c;
+  --border-soft: rgba(15, 13, 12, 0.24);
+  --accent: #be160c;
+  --accent-2: #0f0d0c;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(243, 236, 224, 0.94);
+  --nav-border: #0f0d0c;
+  --shadow-color: #0f0d0c;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-theme="light"] {
+    --accent: color(display-p3 0.76 0.08 0.04);
+  }
+}
+
+/* 01. Elevator — ultraviolet dome / lavender */
+html[data-world="music"][data-music-record="elevator"][data-theme="dark"] {
+  --bg: #140d1f; --seam-bg: #140d1f;
+  --surface: #201533; --surface-2: #2c1d45;
+  --ink: #f4edff; --ink-muted: #bfb0d9;
+  --border: #e6d6ff; --border-soft: rgba(244, 237, 255, 0.22);
+  --accent: #b86bff; --accent-ink: #0f071a;
+  --nav-bg: rgba(20, 13, 31, 0.94); --nav-border: rgba(244, 237, 255, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="elevator"][data-theme="dark"] { --accent: color(display-p3 0.72 0.40 1); }
+}
+html[data-world="music"][data-music-record="elevator"][data-theme="light"] {
+  --bg: #ede5f7; --seam-bg: #ede5f7;
+  --surface: #e1d4f2; --surface-2: #d3c0eb;
+  --ink: #160d24; --ink-muted: #554370;
+  --border: #160d24; --border-soft: rgba(22, 13, 36, 0.22);
+  --accent: #7f32e8; --accent-ink: #ffffff;
+  --nav-bg: rgba(237, 229, 247, 0.94); --nav-border: #160d24;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="elevator"][data-theme="light"] { --accent: color(display-p3 0.50 0.18 0.92); }
+}
+
+/* 02. The Wall — whitewashed brick / foliage emerald-lime */
+html[data-world="music"][data-music-record="the-wall"][data-theme="dark"] {
+  --bg: #131614; --seam-bg: #131614;
+  --surface: #1d221f; --surface-2: #272e2a;
+  --ink: #f4f6f2; --ink-muted: #aeb8b0;
+  --border: #e6eee4; --border-soft: rgba(244, 246, 242, 0.22);
+  --accent: #5ee026; --accent-ink: #0c140a;
+  --nav-bg: rgba(19, 22, 20, 0.94); --nav-border: rgba(244, 246, 242, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-wall"][data-theme="dark"] { --accent: color(display-p3 0.36 0.90 0.14); }
+}
+html[data-world="music"][data-music-record="the-wall"][data-theme="light"] {
+  --bg: #eff0ed; --seam-bg: #eff0ed;
+  --surface: #e3e5e0; --surface-2: #d4d8d0;
+  --ink: #121512; --ink-muted: #4d544e;
+  --border: #121512; --border-soft: rgba(18, 21, 18, 0.22);
+  --accent: #258714; --accent-ink: #ffffff;
+  --nav-bg: rgba(239, 240, 237, 0.94); --nav-border: #121512;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-wall"][data-theme="light"] { --accent: color(display-p3 0.14 0.56 0.07); }
+}
+
+/* 03. The World Has Changed — terracotta sun / amber bird */
+html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="dark"] {
+  --bg: #1c100b; --seam-bg: #1c100b;
+  --surface: #2a1810; --surface-2: #382116;
+  --ink: #fdf2e6; --ink-muted: #d4b59c;
+  --border: #fae0c5; --border-soft: rgba(253, 242, 230, 0.22);
+  --accent: #f28c28; --accent-ink: #1b0e06;
+  --nav-bg: rgba(28, 16, 11, 0.94); --nav-border: rgba(253, 242, 230, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="dark"] { --accent: color(display-p3 0.97 0.56 0.14); }
+}
+html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="light"] {
+  --bg: #f7ead9; --seam-bg: #f7ead9;
+  --surface: #efd8be; --surface-2: #e5c5a2;
+  --ink: #21110a; --ink-muted: #694938;
+  --border: #21110a; --border-soft: rgba(33, 17, 10, 0.22);
+  --accent: #bf4d21; --accent-ink: #ffffff;
+  --nav-bg: rgba(247, 234, 217, 0.94); --nav-border: #21110a;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="light"] { --accent: color(display-p3 0.78 0.29 0.12); }
+}
+
+/* 04. 1 D — midnight skyline / electric cyan-blue neon */
+html[data-world="music"][data-music-record="1-d"][data-theme="dark"] {
+  --bg: #07131d; --seam-bg: #07131d;
+  --surface: #0e2130; --surface-2: #152f44;
+  --ink: #eaf6ff; --ink-muted: #96b8d4;
+  --border: #cceaff; --border-soft: rgba(234, 246, 255, 0.22);
+  --accent: #38b6ff; --accent-ink: #04101a;
+  --nav-bg: rgba(7, 19, 29, 0.94); --nav-border: rgba(234, 246, 255, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="1-d"][data-theme="dark"] { --accent: color(display-p3 0.20 0.72 1); }
+}
+html[data-world="music"][data-music-record="1-d"][data-theme="light"] {
+  --bg: #e3f0fa; --seam-bg: #e3f0fa;
+  --surface: #d1e5f5; --surface-2: #bdd9ef;
+  --ink: #091826; --ink-muted: #3b5a75;
+  --border: #091826; --border-soft: rgba(9, 24, 38, 0.22);
+  --accent: #0968ba; --accent-ink: #ffffff;
+  --nav-bg: rgba(227, 240, 250, 0.94); --nav-border: #091826;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="1-d"][data-theme="light"] { --accent: color(display-p3 0.04 0.41 0.76); }
+}
+
+/* 05. Can You Get It? — velvety plum / rose-pink smoke */
+html[data-world="music"][data-music-record="can-you-get-it"][data-theme="dark"] {
+  --bg: #1c0b16; --seam-bg: #1c0b16;
+  --surface: #2c1324; --surface-2: #3d1b32;
+  --ink: #fff0f6; --ink-muted: #d9a8be;
+  --border: #ffd6e8; --border-soft: rgba(255, 240, 246, 0.22);
+  --accent: #ff6ea8; --accent-ink: #1e0613;
+  --nav-bg: rgba(28, 11, 22, 0.94); --nav-border: rgba(255, 240, 246, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="can-you-get-it"][data-theme="dark"] { --accent: color(display-p3 1 0.42 0.66); }
+}
+html[data-world="music"][data-music-record="can-you-get-it"][data-theme="light"] {
+  --bg: #fae8f0; --seam-bg: #fae8f0;
+  --surface: #f3d5e3; --surface-2: #e9bfd3;
+  --ink: #240b18; --ink-muted: #6e4157;
+  --border: #240b18; --border-soft: rgba(36, 11, 24, 0.22);
+  --accent: #bd2064; --accent-ink: #ffffff;
+  --nav-bg: rgba(250, 232, 240, 0.94); --nav-border: #240b18;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="can-you-get-it"][data-theme="light"] { --accent: color(display-p3 0.78 0.11 0.40); }
+}

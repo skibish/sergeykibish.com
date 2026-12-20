@@ -1,7 +1,6 @@
 {
   "type": "module",
   "devDependencies": {
-    "@evilmartians/harmony": "^1.4.0",
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
   }
