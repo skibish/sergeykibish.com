@@ -11,7 +11,7 @@
   <div class="md:col-span-4">
   {{ range .Pages }}
     <article>
-      <h1 id="{{.File.TranslationBaseName}}">{{ .Params.title }}</h1>
+      <h1 id="{{.File.TranslationBaseName}}">{{ .Title }}</h1>
       <div class="text-2xl"><time datetime="{{ dateFormat "2006-01-02" .Date }}">{{ if lt now .Date}}[UPCOMING] {{end}} {{ dateFormat "Jan 2" .Date }}</time></div>
       <div class="text-2xl">
         {{ .Params.name }}
