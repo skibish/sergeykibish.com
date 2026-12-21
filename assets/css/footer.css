@@ -3,7 +3,55 @@
    ========================================================================== */
 @layer components {
   footer.woven-footer {
-    @apply relative z-2 mt-8;
+    @apply relative z-2 mt-0 shrink-0;
+    --footer-peek: 54px;
+    --footer-pull: 0px;
+    --footer-tension: 0;
+  }
+
+  .seam-trigger {
+    @apply hidden;
+  }
+
+  html[data-footer-state="tucked"] body {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  html[data-footer-state="tucked"] footer.woven-footer {
+    overflow: hidden;
+    height: calc(var(--footer-peek) + var(--footer-pull));
+  }
+
+  html[data-footer-state="tucked"] .seam-trigger {
+    @apply absolute inset-x-0 top-0 z-10 block w-full border-0 bg-transparent p-0;
+    height: calc(var(--footer-peek) + var(--footer-pull));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-footer-state="tucked"]:not([data-footer-pulling="true"]) footer.woven-footer {
+    transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    html[data-footer-state="tucked"]:not([data-footer-pulling="true"]) footer.woven-footer:has(.seam-trigger:hover) {
+      height: calc(var(--footer-peek) + 8px);
+    }
+  }
+
+  html[data-footer-state="tucked"] .seam-trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  html[data-footer-state="tucked"] .seam-bridge {
+    transform-origin: top center;
+    transform: scaleY(calc(1 + var(--footer-tension) * 0.09));
+  }
+
+  html[data-footer-state="opening"] footer.woven-footer {
+    overflow: hidden;
   }
 
   .seam-bridge {

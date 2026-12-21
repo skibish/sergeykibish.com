@@ -15,6 +15,9 @@
     var html = document.documentElement;
     html.dataset.theme = theme;
     html.dataset.themePref = pref;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      html.dataset.footerState = 'tucked';
+    }
 
     var meta = document.getElementById('theme-color-meta');
     if (meta) meta.content = dark ? (meta.dataset.dark || meta.content) : (meta.dataset.light || meta.content);
