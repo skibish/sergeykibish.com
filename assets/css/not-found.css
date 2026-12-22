@@ -1,0 +1,937 @@
+/* ==========================================================================
+   STANDALONE 4K H1-D 404 PAGE (Neural-4K WebP + Full Painted Sprite Cinema)
+   Zero WebGL, zero Canvas RAF loop, ~1-2% CPU. Isolated from tailwind.css.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --px: 0;
+  --py: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  background-color: #6ea8d6;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #1e1714;
+}
+
+.nf-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Exact 16:9 cover stage on landscape (zero distortion at any aspect ratio) */
+.nf-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
+  transform: translate3d(-50%, -50%, 0);
+  transform-origin: center center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nf-world {
+    transform: translate3d(
+        calc(-50% + var(--px) * -8px),
+        calc(-50% + var(--py) * -5px),
+        0
+      )
+      scale(1.022);
+    will-change: transform;
+  }
+}
+
+.nf-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Strict theme isolation — inactive theme never downloads a single byte */
+html[data-theme="light"] .nf-scene-dark,
+html[data-theme="light"] .nf-sign-vp-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .nf-scene-light,
+html[data-theme="dark"] .nf-sign-vp-light {
+  display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE NEURAL-4K / 1080P / PORTRAIT BACKDROPS
+   ========================================================================== */
+
+.nf-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+html[data-theme="light"] .nf-scene-light .nf-backdrop {
+  background-image: var(--nf-bg-light-hd);
+}
+
+html[data-theme="dark"] .nf-scene-dark .nf-backdrop {
+  background-image: var(--nf-bg-dark-hd);
+}
+
+@media (min-width: 1600px), (min-resolution: 1.5dppx) {
+  html[data-theme="light"] .nf-scene-light .nf-backdrop {
+    background-image: var(--nf-bg-light-4k);
+  }
+
+  html[data-theme="dark"] .nf-scene-dark .nf-backdrop {
+    background-image: var(--nf-bg-dark-4k);
+  }
+}
+
+/* ==========================================================================
+   PAINTED DRIFTING CLOUDS (Light) & ROLLING STORM CLOUDS / DUST (Dark)
+   ========================================================================== */
+
+.nf-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nf-cloud-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.nf-cloud-art {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+}
+
+/* Light: lush painted Ghibli cumulus clouds drifting calmly across sky */
+html[data-theme="light"] .nf-cloud-l1 {
+  background-image: var(--nf-cloud-l1);
+  width: 30%;
+  aspect-ratio: 652 / 324;
+  opacity: 0.60;
+}
+
+html[data-theme="light"] .nf-cloud-l2 {
+  background-image: var(--nf-cloud-l2);
+  width: 24%;
+  aspect-ratio: 591 / 182;
+  opacity: 0.56;
+}
+
+.nf-cloud-l-track-1 { top: 4%;  animation: nf-cloud-right 72s linear infinite; animation-delay: -26s; }
+.nf-cloud-l-track-2 { top: 15%; animation: nf-cloud-right 94s linear infinite; animation-delay: -62s; }
+.nf-cloud-l-track-3 { top: 23%; animation: nf-cloud-right 112s linear infinite; animation-delay: -18s; }
+
+/* Dark: heavy brooding ash-charcoal & muted-umber storm clouds visibly rolling */
+html[data-theme="dark"] .nf-dust-d1 {
+  background-image: var(--nf-dust-d1);
+  width: 42%;
+  aspect-ratio: 625 / 369;
+  opacity: 0.44;
+  filter: brightness(0.62) sepia(0.32) saturate(0.85);
+}
+
+html[data-theme="dark"] .nf-dust-d2 {
+  background-image: var(--nf-dust-d2);
+  width: 38%;
+  aspect-ratio: 596 / 325;
+  opacity: 0.42;
+  filter: brightness(0.66) sepia(0.34) saturate(0.85);
+}
+
+.nf-dust-track-1 { top: -2%; animation: nf-cloud-right 38s linear infinite; animation-delay: -12s; }
+.nf-dust-track-2 { top: 12%; animation: nf-cloud-right 52s linear infinite; animation-delay: -34s; }
+.nf-dust-track-3 { top: 4%;  animation: nf-cloud-left  46s linear infinite; animation-delay: -22s; }
+
+/* Dark foreground sweeping ash/sand gust drifting across ruins */
+.nf-dust-fg {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nf-dust-fg-gust {
+  position: absolute;
+  left: 0;
+  top: 44%;
+  width: 100%;
+  animation: nf-cloud-right 28s linear infinite;
+  animation-delay: -9s;
+  will-change: transform;
+}
+
+html[data-theme="dark"] .nf-dust-fg-gust::before {
+  content: "";
+  display: block;
+  width: 58%;
+  aspect-ratio: 596 / 325;
+  background-image: var(--nf-dust-d2);
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.28;
+}
+
+/* ==========================================================================
+   LIGHT: REAL 4-FRAME HAND-PAINTED SHIMMERING WATER-RIPPLE LOOP
+   ========================================================================== */
+
+.nf-water-anim {
+  position: absolute;
+  z-index: 3;
+  left: 15.0%;
+  top: 42.037%;
+  width: 64.01%;
+  height: 33.98%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nf-water-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 400%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  animation: nf-water-frames 1.3s steps(4, end) infinite;
+  will-change: transform;
+}
+
+html[data-theme="light"] .nf-water-strip {
+  background-image: var(--nf-water-d);
+}
+
+/* ==========================================================================
+   LIGHT: ROTATING PAINTERLY WIND TURBINES
+   ========================================================================== */
+
+.nf-turbines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.nf-turbine {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgba(70, 56, 38, 0.22));
+}
+
+.nf-turbine-1 { left: 85.2%; top: 29.5%; width: 10.2%; aspect-ratio: 1; }
+.nf-turbine-2 { left: 92.8%; top: 31.6%; width: 7.0%;  aspect-ratio: 1; }
+
+.nf-turbine-rotor {
+  transform-origin: 0px 0px;
+  will-change: transform;
+}
+
+.nf-rotor-spin-1 { animation: nf-spin-cw 11.5s linear infinite; }
+.nf-rotor-spin-2 { animation: nf-spin-cw 15.2s linear infinite; animation-delay: -5.4s; }
+
+/* ==========================================================================
+   DARK: PATROLLING CRIMSON-HEADLIGHT TRACKED ROVERS (Strict Open Basin Lanes)
+   ========================================================================== */
+
+.nf-rovers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nf-rover-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.nf-rover-bounce {
+  position: relative;
+  will-change: transform;
+}
+
+.nf-rover-flip {
+  position: relative;
+  width: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.nf-rover-art {
+  width: 100%;
+  aspect-ratio: 360 / 262;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  filter: drop-shadow(0 4px 5px rgba(15, 8, 5, 0.72));
+}
+
+html[data-theme="dark"] .nf-rover-r1 { background-image: var(--nf-rover-r1); }
+
+/* Desktop flat open cracked-mud lanes (0% contact with wall, piers, or cottages) */
+.nf-rover-track-1 { top: 61.2%; animation: nf-patrol-d1 26s ease-in-out infinite; }
+.nf-rover-track-2 { top: 56.2%; animation: nf-patrol-d2 34s ease-in-out infinite; animation-delay: -17s; }
+
+.nf-rover-flip-1 { animation: nf-flip-patrol 26s linear infinite; }
+.nf-rover-flip-2 { animation: nf-flip-patrol 34s linear infinite; animation-delay: -17s; }
+
+.nf-rover-b1 { width: 4.3%; animation: nf-rover-jolt 0.85s ease-in-out infinite alternate; }
+.nf-rover-b2 { width: 3.0%; animation: nf-rover-jolt 0.95s ease-in-out infinite alternate-reverse; }
+
+.nf-rover-beam {
+  position: absolute;
+  top: 40%;
+  width: 165%;
+  height: 75%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.nf-rbeam-right {
+  left: 72%;
+  background: linear-gradient(90deg, rgba(255, 42, 54, 0.56) 0%, rgba(220, 20, 38, 0.16) 55%, transparent 100%);
+  clip-path: polygon(0% 36%, 100% 0%, 100% 100%, 0% 64%);
+}
+
+/* ==========================================================================
+   ATMOSPHERIC SKY FX & BLINKING BEACONS
+   ========================================================================== */
+
+.nf-sky-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nf-sun-haze {
+  position: absolute;
+  right: -4%;
+  top: -8%;
+  width: 48%;
+  height: 58%;
+  background: radial-gradient(ellipse at 75% 38%, rgba(255, 244, 200, 0.24) 0%, rgba(255, 214, 145, 0.08) 42%, transparent 74%);
+  animation: nf-sun-pulse 10s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.nf-lighthouse-glint {
+  position: absolute;
+  left: 62.1%;
+  top: 37.8%;
+  width: 2.2%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 214, 0.94) 0%, rgba(255, 232, 168, 0.38) 38%, transparent 72%);
+  animation: nf-glint 6.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Dark: blazing crimson warning beacons on lighthouse, monoliths & pylon */
+.nf-red-beacon {
+  position: absolute;
+  width: 1.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe0e0 0%, #ff1e2d 32%, rgba(220, 12, 28, 0.35) 60%, transparent 80%);
+  will-change: opacity, transform;
+}
+
+.nf-rb-lighthouse { left: 62.4%; top: 34.2%; width: 1.6%; animation: nf-red-blink 2.2s ease-in-out infinite; }
+.nf-rb-mono-1     { left: 69.7%; top: 29.2%; width: 1.1%; animation: nf-red-blink 3.1s ease-in-out infinite; animation-delay: -1.1s; }
+.nf-rb-mono-2     { display: none; }
+.nf-rb-pylon      { left: 84.8%; top: 23.3%; width: 1.3%; animation: nf-red-blink 1.8s ease-in-out infinite; animation-delay: -0.6s; }
+
+/* Subtle crimson glow hum over 404 housing & both stone-wall electrical boxes */
+.nf-beacon-glow {
+  position: absolute;
+  left: 23.4%;
+  top: 32.6%;
+  width: 8.3%;
+  height: 10.2%;
+  border-radius: 8px;
+  box-shadow: 0 0 28px 6px rgba(255, 24, 38, 0.36), inset 0 0 12px rgba(255, 60, 72, 0.18);
+  animation: nf-beacon-hum 3.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.nf-wall-glow {
+  position: absolute;
+  width: 1.8%;
+  height: 3.4%;
+  border-radius: 4px;
+  background: radial-gradient(circle, rgba(255, 36, 48, 0.55) 0%, transparent 72%);
+  animation: nf-red-blink 2.8s ease-in-out infinite;
+}
+
+.nf-wg-1 { left: 17.5%; top: 65.4%; animation-delay: -0.4s; }
+.nf-wg-2 { left: 36.8%; top: 68.0%; animation-delay: -1.6s; }
+
+/* ==========================================================================
+   SPRITE LAYER (Flapping gulls in Light; Crimson stealth drones in Dark)
+   ========================================================================== */
+
+.nf-sprites {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nf-sprites {
+    transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0);
+    will-change: transform;
+  }
+}
+
+.nf-sprite-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.nf-sprite-bob {
+  position: relative;
+  will-change: transform;
+}
+
+/* ---- LIGHT: 6-frame animated wing-flapping gulls ---- */
+.nf-bird-flip { transform: scaleX(-1); }
+
+.nf-bird-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 280;
+  overflow: hidden;
+}
+
+.nf-bird-strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 600%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+
+html[data-theme="light"] .nf-bird-strip { background-image: var(--nf-bird-flap); }
+
+.nf-flap-1 { animation: nf-flap-strip 0.80s steps(6, end) infinite; animation-delay: -0.1s; }
+.nf-flap-2 { animation: nf-flap-strip 0.72s steps(6, end) infinite; animation-delay: -0.45s; }
+.nf-flap-3 { animation: nf-flap-strip 0.90s steps(6, end) infinite; animation-delay: -0.25s; }
+.nf-flap-4 { animation: nf-flap-strip 1.06s steps(6, end) infinite; animation-delay: -0.6s; }
+
+.nf-bird-track-1 { top: 12.0%; animation: nf-glide-left 30s linear infinite; animation-delay: -19.5s; }
+.nf-bird-track-2 { top: 7.5%;  animation: nf-glide-right 26s linear infinite; animation-delay: -14.5s; }
+.nf-bird-track-3 { top: 20.5%; opacity: 0.94; animation: nf-glide-right 36s linear infinite; animation-delay: -26.0s; }
+.nf-bird-track-4 { top: 4.5%;  opacity: 0.82; animation: nf-glide-left 46s linear infinite; animation-delay: -12.0s; }
+
+.nf-bob-1 { width: 6.4%; animation: nf-bob-a 0.80s ease-in-out infinite alternate; }
+.nf-bob-2 { width: 7.4%; animation: nf-bob-b 0.72s ease-in-out infinite alternate; }
+.nf-bob-3 { width: 5.0%; animation: nf-bob-a 0.90s ease-in-out infinite alternate-reverse; }
+.nf-bob-4 { width: 3.6%; animation: nf-bob-b 1.06s ease-in-out infinite alternate; }
+
+/* ---- DARK: 3 CRIMSON stealth quad-thruster drones ---- */
+.nf-drone-body {
+  position: relative;
+  width: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.nf-drone-tilt-1 { animation: nf-tilt-r 6.0s ease-in-out infinite alternate; }
+.nf-drone-tilt-2 { animation: nf-tilt-l 6.8s ease-in-out infinite alternate; }
+.nf-drone-tilt-3 { animation: nf-tilt-r 7.8s ease-in-out infinite alternate-reverse; }
+
+.nf-sprite-art {
+  width: 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+}
+
+html[data-theme="dark"] .nf-drone-art-1 { background-image: var(--nf-drone-r1); aspect-ratio: 360 / 235; }
+html[data-theme="dark"] .nf-drone-art-2 { background-image: var(--nf-drone-r2); aspect-ratio: 360 / 231; }
+html[data-theme="dark"] .nf-drone-art-3 { background-image: var(--nf-drone-r3); aspect-ratio: 360 / 225; }
+
+/* Perspective-squashed spinning CRIMSON rotor blades inside each oval duct */
+.nf-rotor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.nf-rotor-blades {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 118, 108, 0.85) 0deg 14deg,
+    rgba(255, 24, 38, 0.30) 14deg 52deg,
+    transparent 52deg 90deg
+  );
+  animation: nf-spin-cw 0.18s linear infinite;
+  will-change: transform;
+}
+
+.nf-r1-rl { left: 11.4%; top: 44.8%; width: 17.6%; height: 14.2%; }
+.nf-r1-rr { left: 60.4%; top: 21.0%; width: 16.0%; height: 12.6%; }
+.nf-r1-fl { left: 34.4%; top: 73.6%; width: 19.2%; height: 15.6%; }
+.nf-r1-fr { left: 88.2%; top: 41.0%; width: 16.8%; height: 13.8%; }
+
+.nf-r2-rl { left: 88.6%; top: 44.8%; width: 17.6%; height: 14.2%; }
+.nf-r2-rr { left: 37.8%; top: 21.2%; width: 16.0%; height: 12.6%; }
+.nf-r2-fl { left: 66.2%; top: 73.4%; width: 19.2%; height: 15.6%; }
+.nf-r2-fr { left: 11.2%; top: 41.2%; width: 16.8%; height: 13.8%; }
+
+.nf-r1-rr .nf-rotor-blades, .nf-r2-rr .nf-rotor-blades { animation-direction: reverse; animation-duration: 0.16s; }
+.nf-r1-fr .nf-rotor-blades, .nf-r2-fr .nf-rotor-blades { animation-direction: reverse; animation-duration: 0.20s; }
+
+/* Pulsing blood-red optical eye */
+.nf-drone-eye {
+  position: absolute;
+  width: 7.0%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe8e8 0%, #ff1e2e 42%, rgba(220, 12, 24, 0.35) 68%, transparent 80%);
+  animation: nf-eye-pulse 2.2s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.nf-eye-r { left: 77.2%; top: 79.0%; }
+.nf-eye-l { left: 22.4%; top: 79.2%; }
+
+.nf-drone-track-1 { top: 10.2%; animation: nf-glide-right-wide 28s linear infinite; animation-delay: -15.5s; }
+.nf-drone-track-2 { top: 17.0%; opacity: 0.96; animation: nf-glide-left-wide 36s linear infinite; animation-delay: -20s; }
+.nf-drone-track-3 { top: 18.8%; opacity: 0.88; animation: nf-glide-right-wide 46s linear infinite; animation-delay: -34s; }
+
+.nf-bob-drone-1 { width: 9.6%; animation: nf-hover-a 4.4s ease-in-out infinite alternate; }
+.nf-bob-drone-2 { width: 7.6%; animation: nf-hover-b 5.2s ease-in-out infinite alternate; }
+.nf-bob-drone-3 { width: 4.9%; animation: nf-hover-a 6.0s ease-in-out infinite alternate-reverse; }
+
+/* Volumetric BLOOD-RED searchlight beam cone */
+.nf-drone-beam {
+  position: absolute;
+  top: 72%;
+  width: 118%;
+  height: 285%;
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 48, 56, 0.58) 0%,
+    rgba(232, 22, 34, 0.24) 38%,
+    rgba(165, 12, 22, 0.06) 76%,
+    transparent 100%
+  );
+  clip-path: polygon(45% 0%, 55% 0%, 92% 100%, 8% 100%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.nf-beam-right { left: 20%; transform: rotate(-18deg); animation: nf-scan-right 6.8s ease-in-out infinite alternate; }
+.nf-beam-left  { left: -26%; transform: rotate(18deg); animation: nf-scan-left 7.8s ease-in-out infinite alternate; }
+.nf-beam-thin  { opacity: 0.76; clip-path: polygon(46% 0%, 54% 0%, 80% 100%, 20% 100%); }
+.nf-drone-track-3 .nf-drone-beam { left: 18%; }
+
+/* ==========================================================================
+   SEPARATED FOREGROUND: RIGID 404 POST + SWAYING OLIVE TREE CANOPY
+   ========================================================================== */
+
+.nf-fg-post,
+.nf-fg-tree {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.nf-fg-post { z-index: 6; }
+
+.nf-fg-tree {
+  z-index: 7;
+  transform-origin: 0% 8%;
+  will-change: transform;
+}
+
+html[data-theme="light"] .nf-fg-post { background-image: var(--nf-fg-light-post-d); }
+html[data-theme="light"] .nf-fg-tree { background-image: var(--nf-fg-light-tree-d); }
+
+html[data-theme="dark"] .nf-fg-post { background-image: var(--nf-fg-dark-post-d); }
+html[data-theme="dark"] .nf-fg-tree { background-image: var(--nf-fg-dark-tree-d); }
+
+.nf-tree-sway-light { animation: nf-sway-light 7.4s ease-in-out infinite alternate; }
+.nf-tree-sway-dark  { animation: nf-sway-dark  5.6s ease-in-out infinite alternate; }
+
+/* ==========================================================================
+   PHYSICAL HINGED ← Go back SIGN SPRITE (NO cheap SVG line!)
+   ========================================================================== */
+
+.nf-back-link {
+  position: absolute;
+  z-index: 10;
+  display: block;
+  cursor: pointer;
+  color: transparent;
+  text-decoration: none;
+  background: transparent;
+  will-change: transform, filter;
+  transition: filter 0.2s ease;
+}
+
+/* Light: wooden ← Go back arrow plank with blinking brass harbor lamp */
+html[data-theme="light"] .nf-back-link {
+  left: 20.6%;
+  top: 41.2%;
+  width: 13.6%;
+  aspect-ratio: 448 / 252;
+  transform-origin: 54% 38%;
+  animation: nf-sign-swing-light 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(42, 30, 18, 0.36));
+}
+
+/* Dark: crooked iron ← Go back crimson neon sign rattling & sparking */
+html[data-theme="dark"] .nf-back-link {
+  left: 20.6%;
+  top: 41.6%;
+  width: 13.2%;
+  aspect-ratio: 448 / 378;
+  transform-origin: 53% 26%;
+  animation: nf-sign-rattle-dark 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(255, 22, 36, 0.32));
+}
+
+.nf-sign-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nf-sign-strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+
+/* Light: 4-frame blinking brass harbor signal lamp */
+html[data-theme="light"] .nf-sign-strip-light {
+  width: 400%;
+  background-image: var(--nf-sign-light);
+  animation: nf-sign-light-frames 2.2s steps(4, end) infinite;
+}
+
+/* Dark: 6-frame flickering blood-red neon + electrical sparks */
+html[data-theme="dark"] .nf-sign-strip-dark {
+  width: 600%;
+  background-image: var(--nf-sign-dark);
+  animation: nf-sign-dark-frames 3.0s steps(6, end) infinite;
+}
+
+/* Unmistakable eager hover pull + full ignition */
+html[data-theme="light"] .nf-back-link:hover {
+  animation-play-state: paused;
+  transform: rotate(-4.5deg) translate3d(-4px, 0, 0) scale(1.06);
+  filter: brightness(1.1) drop-shadow(0 8px 16px rgba(80, 56, 18, 0.45));
+}
+
+html[data-theme="dark"] .nf-back-link:hover {
+  animation-play-state: paused;
+  transform: rotate(-2.5deg) translate3d(-4px, 0, 0) scale(1.07);
+  filter: brightness(1.22) drop-shadow(0 0 22px rgba(255, 26, 40, 0.85));
+}
+
+.nf-back-link:active {
+  transform: rotate(-1.5deg) scale(0.98);
+}
+
+.nf-back-link:focus-visible {
+  outline: 3px solid #fffdf2;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+html[data-theme="dark"] .nf-back-link:focus-visible {
+  outline-color: #ff424e;
+  box-shadow: 0 0 24px rgba(255, 36, 48, 0.85);
+}
+
+/* ==========================================================================
+   MOBILE PORTRAIT (9:16 matched plates, cutouts, water, turbines & signs)
+   ========================================================================== */
+
+@media (orientation: portrait) and (max-aspect-ratio: 1 / 1) {
+  .nf-world {
+    width: max(100vw, calc(100dvh * 9 / 16));
+    height: max(100dvh, calc(100vw * 16 / 9));
+    transform: translate3d(-50%, -50%, 0);
+  }
+
+  html[data-theme="light"] .nf-scene-light .nf-backdrop { background-image: var(--nf-bg-light-port); }
+  html[data-theme="dark"]  .nf-scene-dark  .nf-backdrop { background-image: var(--nf-bg-dark-port); }
+
+  html[data-theme="light"] .nf-fg-post { background-image: var(--nf-fg-light-post-p); }
+  html[data-theme="light"] .nf-fg-tree { background-image: var(--nf-fg-light-tree-p); }
+
+  html[data-theme="dark"] .nf-fg-post { background-image: var(--nf-fg-dark-post-p); }
+  html[data-theme="dark"] .nf-fg-tree { background-image: var(--nf-fg-dark-tree-p); }
+
+  .nf-water-anim {
+    left: 0%;
+    top: 45.8125%;
+    width: 76.0%;
+    height: 21.6875%;
+  }
+
+  html[data-theme="light"] .nf-water-strip { background-image: var(--nf-water-p); }
+
+  html[data-theme="light"] .nf-cloud-l1 { width: 52%; }
+  html[data-theme="light"] .nf-cloud-l2 { width: 42%; }
+  html[data-theme="dark"]  .nf-dust-d1  { width: 68%; }
+  html[data-theme="dark"]  .nf-dust-d2  { width: 62%; }
+
+  .nf-turbine-1 { left: 84.8%; top: 39.2%; width: 17.5%; }
+  .nf-turbine-2 { left: 94.3%; top: 40.3%; width: 11.8%; }
+
+  .nf-bird-track-1 { top: 20%; }
+  .nf-bird-track-2 { top: 13%; }
+  .nf-bird-track-3 { top: 27%; }
+  .nf-bird-track-4 { top: 9%; }
+
+  .nf-bob-1 { width: 16%; }
+  .nf-bob-2 { width: 18%; }
+  .nf-bob-3 { width: 12.5%; }
+  .nf-bob-4 { width: 9%; }
+
+  .nf-drone-track-1 { top: 16%; }
+  .nf-drone-track-2 { top: 23%; }
+  .nf-drone-track-3 { top: 28%; }
+
+  .nf-bob-drone-1 { width: 23%; }
+  .nf-bob-drone-2 { width: 18%; }
+  .nf-bob-drone-3 { width: 12%; }
+
+  /* Mobile portrait strict open cracked-mud clearing (clear of piers & ruins) */
+  .nf-rover-track-1 { top: 58.2%; animation: nf-patrol-p1 24s ease-in-out infinite; }
+  .nf-rover-track-2 { top: 54.8%; animation: nf-patrol-p2 30s ease-in-out infinite; animation-delay: -15s; }
+  .nf-rover-flip-1  { animation: nf-flip-patrol 24s linear infinite; }
+  .nf-rover-flip-2  { animation: nf-flip-patrol 30s linear infinite; animation-delay: -15s; }
+  .nf-rover-b1 { width: 8.2%; }
+  .nf-rover-b2 { width: 6.0%; }
+
+  .nf-lighthouse-glint { left: 56.2%; top: 43.2%; width: 4.4%; }
+  .nf-rb-lighthouse { left: 56.6%; top: 40.9%; width: 2.8%; }
+  .nf-rb-mono-1     { left: 67.6%; top: 39.4%; width: 2.2%; }
+  .nf-rb-mono-2     { display: none; }
+  .nf-rb-pylon      { display: none; }
+
+  .nf-beacon-glow { left: 23.5%; top: 47.6%; width: 15.2%; height: 6.2%; }
+  .nf-wg-1 { left: 6.2%;  top: 69.2%; width: 3.6%; height: 2.2%; }
+  .nf-wg-2 { left: 39.2%; top: 71.8%; width: 3.6%; height: 2.2%; }
+
+  html[data-theme="light"] .nf-back-link {
+    left: 18.6%;
+    top: 52.4%;
+    width: 24.4%;
+  }
+
+  html[data-theme="dark"] .nf-back-link {
+    left: 18.8%;
+    top: 52.6%;
+    width: 23.8%;
+  }
+}
+
+/* ==========================================================================
+   KEYFRAMES (GPU transform & opacity only)
+   ========================================================================== */
+
+@keyframes nf-flap-strip        { from { transform: translate3d(0%, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+@keyframes nf-sign-light-frames { from { transform: translate3d(0%, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+@keyframes nf-sign-dark-frames  { from { transform: translate3d(0%, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+@keyframes nf-water-frames      { from { transform: translate3d(0, 0%, 0); } to { transform: translate3d(0, -100%, 0); } }
+
+@keyframes nf-spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@keyframes nf-cloud-right { from { transform: translate3d(-55%, 0, 0); } to { transform: translate3d(118%, 0, 0); } }
+@keyframes nf-cloud-left  { from { transform: translate3d(118%, 0, 0); } to { transform: translate3d(-55%, 0, 0); } }
+
+@keyframes nf-glide-right      { from { transform: translate3d(-18%, 0, 0); } to { transform: translate3d(112%, -3%, 0); } }
+@keyframes nf-glide-left       { from { transform: translate3d(112%, 0, 0); } to { transform: translate3d(-18%, -2%, 0); } }
+@keyframes nf-glide-right-wide { from { transform: translate3d(-24%, 0, 0); } to { transform: translate3d(116%, 2%, 0); } }
+@keyframes nf-glide-left-wide  { from { transform: translate3d(116%, 0, 0); } to { transform: translate3d(-24%, 2%, 0); } }
+
+/* Ping-pong patrol with 10% pause-and-scan dwell at both ends (strictly open mud) */
+@keyframes nf-patrol-d1 {
+  0%, 10%   { transform: translate3d(47.6%, 0, 0); }
+  40%, 60%  { transform: translate3d(56.8%, 0, 0); }
+  90%, 100% { transform: translate3d(47.6%, 0, 0); }
+}
+
+@keyframes nf-patrol-d2 {
+  0%, 10%   { transform: translate3d(48.0%, 0, 0); }
+  40%, 60%  { transform: translate3d(57.5%, 0, 0); }
+  90%, 100% { transform: translate3d(48.0%, 0, 0); }
+}
+
+@keyframes nf-patrol-p1 {
+  0%, 10%   { transform: translate3d(44.2%, 0, 0); }
+  40%, 60%  { transform: translate3d(50.8%, 0, 0); }
+  90%, 100% { transform: translate3d(44.2%, 0, 0); }
+}
+
+@keyframes nf-patrol-p2 {
+  0%, 10%   { transform: translate3d(39.5%, 0, 0); }
+  40%, 60%  { transform: translate3d(47.5%, 0, 0); }
+  90%, 100% { transform: translate3d(39.5%, 0, 0); }
+}
+
+@keyframes nf-flip-patrol {
+  0%, 49%   { transform: scaleX(1); }
+  51%, 99%  { transform: scaleX(-1); }
+  100%      { transform: scaleX(1); }
+}
+
+@keyframes nf-rover-jolt  { from { transform: translate3d(0, 0px, 0); } to { transform: translate3d(0, -1.5px, 0); } }
+
+@keyframes nf-bob-a   { from { transform: translate3d(0, -4px, 0) rotate(-1.5deg); } to { transform: translate3d(0, 6px, 0) rotate(1.5deg); } }
+@keyframes nf-bob-b   { from { transform: translate3d(0, 5px, 0) rotate(1.8deg); }  to { transform: translate3d(0, -5px, 0) rotate(-1.6deg); } }
+@keyframes nf-hover-a { from { transform: translate3d(0, -5px, 0); } to { transform: translate3d(0, 6px, 0); } }
+@keyframes nf-hover-b { from { transform: translate3d(0, 6px, 0); }  to { transform: translate3d(0, -5px, 0); } }
+
+@keyframes nf-tilt-r { from { transform: rotate(-2.4deg); } to { transform: rotate(2.8deg); } }
+@keyframes nf-tilt-l { from { transform: rotate(2.4deg); }  to { transform: rotate(-2.8deg); } }
+
+@keyframes nf-scan-right { from { transform: rotate(-24deg); opacity: 0.76; } to { transform: rotate(-10deg); opacity: 0.98; } }
+@keyframes nf-scan-left  { from { transform: rotate(24deg); opacity: 0.74; }  to { transform: rotate(10deg); opacity: 0.96; } }
+
+@keyframes nf-eye-pulse  { from { opacity: 0.65; transform: translate(-50%, -50%) scale(0.88); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.22); } }
+@keyframes nf-red-blink  { 0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.8); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); } }
+@keyframes nf-beacon-hum { 0%, 100% { opacity: 0.58; } 50% { opacity: 1; } }
+@keyframes nf-sun-pulse  { from { opacity: 0.72; transform: scale(0.96); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes nf-glint      { 0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); } 50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.25); } }
+
+@keyframes nf-sway-light { from { transform: rotate(-0.65deg); } to { transform: rotate(0.8deg); } }
+@keyframes nf-sway-dark  { from { transform: rotate(-0.9deg); }  to { transform: rotate(1.1deg); } }
+
+/* Physical swinging on top bolt */
+@keyframes nf-sign-swing-light {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50%      { transform: rotate(2.4deg); }
+}
+
+/* Crooked iron sign rattling/swinging on one broken bolt */
+@keyframes nf-sign-rattle-dark {
+  0%, 100% { transform: rotate(-3.4deg); }
+  22%      { transform: rotate(-1.2deg); }
+  38%      { transform: rotate(2.0deg); }
+  52%      { transform: rotate(0.6deg); }
+  66%      { transform: rotate(-2.8deg); }
+  80%      { transform: rotate(-0.4deg); }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-scene *,
+  .nf-back-link,
+  .nf-sign-strip {
+    animation: none !important;
+  }
+
+  .nf-world { transform: translate3d(-50%, -50%, 0) !important; }
+  .nf-sprites { transform: none !important; }
+
+  .nf-bird-track-1 { transform: translate3d(68%, 0, 0); }
+  .nf-bird-track-2 { transform: translate3d(46%, 0, 0); }
+  .nf-bird-track-3 { transform: translate3d(76%, 0, 0); }
+  .nf-bird-track-4 { transform: translate3d(58%, 0, 0); }
+
+  .nf-drone-track-1 { transform: translate3d(62%, 0, 0); }
+  .nf-drone-track-2 { transform: translate3d(40%, 0, 0); }
+  .nf-drone-track-3 { transform: translate3d(78%, 0, 0); }
+
+  .nf-rover-track-1 { transform: translate3d(49.5%, 0, 0); }
+  .nf-rover-track-2 { transform: translate3d(55.5%, 0, 0); }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

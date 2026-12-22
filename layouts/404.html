@@ -1,16 +1,337 @@
-{{ define "title" }}404 — Page Not Found{{ end }}
+{{- $css := resources.Get "css/not-found.css" -}}
+{{- if not hugo.IsDevelopment -}}
+  {{- $css = $css | minify -}}
+{{- end -}}
+{{- $css = $css | fingerprint -}}
 
-{{ define "main" }}
-<section class="not-found">
-  <pre aria-hidden="true">
-  _  _    ___  _  _
- | || |  / _ \| || |
- | || |_| | | | || |_
- |__   _| | | |__   _|
-    | | | |_| |  | |
-    |_|  \___/   |_|
-  </pre>
-  <p>The page you are looking for doesn't exist.</p>
-  <p><a href="{{ .Site.BaseURL }}">← Go back home</a></p>
-</section>
-{{ end }}
+{{- $js := resources.Get "js/not-found.js" | js.Build (dict "minify" (not hugo.IsDevelopment) "target" "es2020") | fingerprint -}}
+
+{{- $light4k := (resources.Get "img/not-found/light-desktop-4k.webp") | fingerprint -}}
+{{- $lightHd := (resources.Get "img/not-found/light-desktop-hd.webp") | fingerprint -}}
+{{- $lightPort := (resources.Get "img/not-found/light-portrait.webp") | fingerprint -}}
+
+{{- $dark4k := (resources.Get "img/not-found/dark-desktop-4k.webp") | fingerprint -}}
+{{- $darkHd := (resources.Get "img/not-found/dark-desktop-hd.webp") | fingerprint -}}
+{{- $darkPort := (resources.Get "img/not-found/dark-portrait.webp") | fingerprint -}}
+
+{{- $fgLightTreeD := (resources.Get "img/not-found/fg-light-tree-desktop.webp") | fingerprint -}}
+{{- $fgLightPostD := (resources.Get "img/not-found/fg-light-post-desktop.webp") | fingerprint -}}
+{{- $fgLightTreeP := (resources.Get "img/not-found/fg-light-tree-portrait.webp") | fingerprint -}}
+{{- $fgLightPostP := (resources.Get "img/not-found/fg-light-post-portrait.webp") | fingerprint -}}
+
+{{- $fgDarkTreeD := (resources.Get "img/not-found/fg-dark-tree-desktop.webp") | fingerprint -}}
+{{- $fgDarkPostD := (resources.Get "img/not-found/fg-dark-post-desktop.webp") | fingerprint -}}
+{{- $fgDarkTreeP := (resources.Get "img/not-found/fg-dark-tree-portrait.webp") | fingerprint -}}
+{{- $fgDarkPostP := (resources.Get "img/not-found/fg-dark-post-portrait.webp") | fingerprint -}}
+
+{{- $waterD := (resources.Get "img/not-found/water-light-desktop.webp") | fingerprint -}}
+{{- $waterP := (resources.Get "img/not-found/water-light-portrait.webp") | fingerprint -}}
+
+{{- $cloudL1 := (resources.Get "img/not-found/cloud-light-1.webp") | fingerprint -}}
+{{- $cloudL2 := (resources.Get "img/not-found/cloud-light-2.webp") | fingerprint -}}
+{{- $dustD1 := (resources.Get "img/not-found/dust-dark-1.webp") | fingerprint -}}
+{{- $dustD2 := (resources.Get "img/not-found/dust-dark-2.webp") | fingerprint -}}
+
+{{- $birdFlap := (resources.Get "img/not-found/bird-flap.webp") | fingerprint -}}
+
+{{- $droneR1 := (resources.Get "img/not-found/drone-red-1.webp") | fingerprint -}}
+{{- $droneR2 := (resources.Get "img/not-found/drone-red-2.webp") | fingerprint -}}
+{{- $droneR3 := (resources.Get "img/not-found/drone-red-3.webp") | fingerprint -}}
+
+{{- $roverR1 := (resources.Get "img/not-found/rover-red-1.webp") | fingerprint -}}
+
+{{- $signLight := (resources.Get "img/not-found/sign-light-strip.webp") | fingerprint -}}
+{{- $signDark := (resources.Get "img/not-found/sign-dark-strip.webp") | fingerprint -}}
+
+{{- $iconV := strings.Substr (readFile "static/icons/about-chaos-dark.svg" | md5) 0 8 -}}
+<!doctype html>
+<html lang="{{ .Site.Language.Locale }}" data-world="404">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404</title>
+  <meta name="description" content="404">
+  <meta name="theme-color" id="theme-color-meta" content="#1e1714" data-dark="#1e1714" data-light="#6ea8d6">
+  <link rel="icon" id="favicon-png" type="image/png" sizes="64x64" href="/icons/about-chaos-dark.png?v={{ $iconV }}" data-v="{{ $iconV }}">
+  <link rel="icon" id="favicon-svg" type="image/svg+xml" href="/icons/about-chaos-dark.svg?v={{ $iconV }}" data-v="{{ $iconV }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v={{ readFile "static/apple-touch-icon.png" | md5 }}">
+  <script>
+    (function () {
+      var pref = 'auto';
+      try {
+        var saved = localStorage.getItem('sk-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'auto') pref = saved;
+      } catch (_) {}
+      var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var theme = dark ? 'dark' : 'light';
+      var html = document.documentElement;
+      html.dataset.theme = theme;
+      html.dataset.themePref = pref;
+
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.content = dark ? meta.dataset.dark : meta.dataset.light;
+
+      var key = 'about-chaos-' + theme;
+      var png = document.getElementById('favicon-png');
+      var svg = document.getElementById('favicon-svg');
+      if (png) png.href = '/icons/' + key + '.png?v=' + (png.dataset.v || '1');
+      if (svg) svg.href = '/icons/' + key + '.svg?v=' + (svg.dataset.v || '1');
+    })();
+  </script>
+  <style>
+    :root {
+      --nf-bg-light-4k: url("{{ $light4k.RelPermalink }}");
+      --nf-bg-light-hd: url("{{ $lightHd.RelPermalink }}");
+      --nf-bg-light-port: url("{{ $lightPort.RelPermalink }}");
+      --nf-bg-dark-4k: url("{{ $dark4k.RelPermalink }}");
+      --nf-bg-dark-hd: url("{{ $darkHd.RelPermalink }}");
+      --nf-bg-dark-port: url("{{ $darkPort.RelPermalink }}");
+      --nf-fg-light-tree-d: url("{{ $fgLightTreeD.RelPermalink }}");
+      --nf-fg-light-post-d: url("{{ $fgLightPostD.RelPermalink }}");
+      --nf-fg-light-tree-p: url("{{ $fgLightTreeP.RelPermalink }}");
+      --nf-fg-light-post-p: url("{{ $fgLightPostP.RelPermalink }}");
+      --nf-fg-dark-tree-d: url("{{ $fgDarkTreeD.RelPermalink }}");
+      --nf-fg-dark-post-d: url("{{ $fgDarkPostD.RelPermalink }}");
+      --nf-fg-dark-tree-p: url("{{ $fgDarkTreeP.RelPermalink }}");
+      --nf-fg-dark-post-p: url("{{ $fgDarkPostP.RelPermalink }}");
+      --nf-water-d: url("{{ $waterD.RelPermalink }}");
+      --nf-water-p: url("{{ $waterP.RelPermalink }}");
+      --nf-cloud-l1: url("{{ $cloudL1.RelPermalink }}");
+      --nf-cloud-l2: url("{{ $cloudL2.RelPermalink }}");
+      --nf-dust-d1: url("{{ $dustD1.RelPermalink }}");
+      --nf-dust-d2: url("{{ $dustD2.RelPermalink }}");
+      --nf-bird-flap: url("{{ $birdFlap.RelPermalink }}");
+      --nf-drone-r1: url("{{ $droneR1.RelPermalink }}");
+      --nf-drone-r2: url("{{ $droneR2.RelPermalink }}");
+      --nf-drone-r3: url("{{ $droneR3.RelPermalink }}");
+      --nf-rover-r1: url("{{ $roverR1.RelPermalink }}");
+      --nf-sign-light: url("{{ $signLight.RelPermalink }}");
+      --nf-sign-dark: url("{{ $signDark.RelPermalink }}");
+    }
+  </style>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+</head>
+<body>
+  <main class="nf-stage" id="nf-stage">
+    <h1 class="sr-only">404</h1>
+
+    <div class="nf-world" id="nf-world">
+      <!-- ==================== LIGHT WORLD (4K STUDIO GHIBLI) ==================== -->
+      <div class="nf-scene nf-scene-light" aria-hidden="true">
+        <div class="nf-backdrop"></div>
+
+        <!-- Drifting painted Studio Ghibli cumulus cloud banks -->
+        <div class="nf-clouds">
+          <div class="nf-cloud-track nf-cloud-l-track-1">
+            <div class="nf-cloud-art nf-cloud-l1"></div>
+          </div>
+          <div class="nf-cloud-track nf-cloud-l-track-2">
+            <div class="nf-cloud-art nf-cloud-l2"></div>
+          </div>
+          <div class="nf-cloud-track nf-cloud-l-track-3">
+            <div class="nf-cloud-art nf-cloud-l2"></div>
+          </div>
+        </div>
+
+        <!-- Real 4-frame hand-painted shimmering water-ripple bay loop -->
+        <div class="nf-water-anim">
+          <div class="nf-water-strip"></div>
+        </div>
+
+        <!-- Painterly rotating 3-blade wind turbines mounted on clean-plated hubs -->
+        <div class="nf-turbines">
+          <svg class="nf-turbine nf-turbine-1" viewBox="-100 -100 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="nf-blade-grad-1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fff8e3"/>
+                <stop offset="52%" stop-color="#f5ecd6"/>
+                <stop offset="100%" stop-color="#d5cab2"/>
+              </linearGradient>
+            </defs>
+            <g class="nf-turbine-rotor nf-rotor-spin-1">
+              <path d="M-2.2 -3 L-4.8 -28 L-1.4 -92 Q0 -96 1.5 -92 L3.4 -24 L2.2 -3 Z" fill="url(#nf-blade-grad-1)" stroke="#685f4e" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M-2.2 -3 L-4.8 -28 L-1.4 -92 Q0 -96 1.5 -92 L3.4 -24 L2.2 -3 Z" fill="url(#nf-blade-grad-1)" stroke="#685f4e" stroke-width="1.3" stroke-linejoin="round" transform="rotate(120)"/>
+              <path d="M-2.2 -3 L-4.8 -28 L-1.4 -92 Q0 -96 1.5 -92 L3.4 -24 L2.2 -3 Z" fill="url(#nf-blade-grad-1)" stroke="#685f4e" stroke-width="1.3" stroke-linejoin="round" transform="rotate(240)"/>
+              <circle cx="0" cy="0" r="6.4" fill="#faf3df" stroke="#685f4e" stroke-width="1.5"/>
+              <circle cx="-1.4" cy="-1.6" r="2.2" fill="#ffffff" opacity="0.8"/>
+            </g>
+          </svg>
+          <svg class="nf-turbine nf-turbine-2" viewBox="-100 -100 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="nf-blade-grad-2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fff6dd"/>
+                <stop offset="56%" stop-color="#f0e4ca"/>
+                <stop offset="100%" stop-color="#cec2aa"/>
+              </linearGradient>
+            </defs>
+            <g class="nf-turbine-rotor nf-rotor-spin-2">
+              <path d="M-2.2 -3 L-4.8 -28 L-1.4 -92 Q0 -96 1.5 -92 L3.4 -24 L2.2 -3 Z" fill="url(#nf-blade-grad-2)" stroke="#6e6453" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M-2.2 -3 L-4.8 -28 L-1.4 -92 Q0 -96 1.5 -92 L3.4 -24 L2.2 -3 Z" fill="url(#nf-blade-grad-2)" stroke="#6e6453" stroke-width="1.5" stroke-linejoin="round" transform="rotate(120)"/>
+              <path d="M-2.2 -3 L-4.8 -28 L-1.4 -92 Q0 -96 1.5 -92 L3.4 -24 L2.2 -3 Z" fill="url(#nf-blade-grad-2)" stroke="#6e6453" stroke-width="1.5" stroke-linejoin="round" transform="rotate(240)"/>
+              <circle cx="0" cy="0" r="6.8" fill="#f7eed7" stroke="#6e6453" stroke-width="1.6"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="nf-sky-fx">
+          <div class="nf-sun-haze"></div>
+          <div class="nf-lighthouse-glint"></div>
+        </div>
+
+        <!-- 4 Wing-flapping Studio Ghibli seabirds -->
+        <div class="nf-sprites">
+          <div class="nf-sprite-track nf-bird-track-1">
+            <div class="nf-sprite-bob nf-bob-1">
+              <div class="nf-bird-flip">
+                <div class="nf-bird-viewport"><div class="nf-bird-strip nf-flap-1"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="nf-sprite-track nf-bird-track-2">
+            <div class="nf-sprite-bob nf-bob-2">
+              <div class="nf-bird-viewport"><div class="nf-bird-strip nf-flap-2"></div></div>
+            </div>
+          </div>
+          <div class="nf-sprite-track nf-bird-track-3">
+            <div class="nf-sprite-bob nf-bob-3">
+              <div class="nf-bird-viewport"><div class="nf-bird-strip nf-flap-3"></div></div>
+            </div>
+          </div>
+          <div class="nf-sprite-track nf-bird-track-4">
+            <div class="nf-sprite-bob nf-bob-4">
+              <div class="nf-bird-flip">
+                <div class="nf-bird-viewport"><div class="nf-bird-strip nf-flap-4"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rigid wooden post + 404 plaque -->
+        <div class="nf-fg-post"></div>
+        <!-- Gently swaying olive tree canopy (birds weave leaf-by-leaf behind it) -->
+        <div class="nf-fg-tree nf-tree-sway-light"></div>
+      </div>
+
+      <!-- ==================== DARK WORLD (4K ASH & CRIMSON) ==================== -->
+      <div class="nf-scene nf-scene-dark" aria-hidden="true">
+        <div class="nf-backdrop"></div>
+
+        <!-- Rolling painted ash-charcoal storm cloud banks -->
+        <div class="nf-clouds">
+          <div class="nf-cloud-track nf-dust-track-1">
+            <div class="nf-cloud-art nf-dust-d1"></div>
+          </div>
+          <div class="nf-cloud-track nf-dust-track-2">
+            <div class="nf-cloud-art nf-dust-d2"></div>
+          </div>
+          <div class="nf-cloud-track nf-dust-track-3">
+            <div class="nf-cloud-art nf-dust-d1"></div>
+          </div>
+        </div>
+
+        <!-- Patrolling crimson-headlight industrial tracked rovers strictly on open cracked mud -->
+        <div class="nf-rovers">
+          <div class="nf-rover-track nf-rover-track-1">
+            <div class="nf-rover-bounce nf-rover-b1">
+              <div class="nf-rover-flip nf-rover-flip-1">
+                <div class="nf-rover-beam nf-rbeam-right"></div>
+                <div class="nf-rover-art nf-rover-r1"></div>
+              </div>
+            </div>
+          </div>
+          <div class="nf-rover-track nf-rover-track-2">
+            <div class="nf-rover-bounce nf-rover-b2">
+              <div class="nf-rover-flip nf-rover-flip-2">
+                <div class="nf-rover-beam nf-rbeam-right"></div>
+                <div class="nf-rover-art nf-rover-r1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blinking crimson warning beacons & red 404 housing hum -->
+        <div class="nf-sky-fx">
+          <span class="nf-red-beacon nf-rb-lighthouse"></span>
+          <span class="nf-red-beacon nf-rb-mono-1"></span>
+          <span class="nf-red-beacon nf-rb-mono-2"></span>
+          <span class="nf-red-beacon nf-rb-pylon"></span>
+          <div class="nf-beacon-glow"></div>
+          <div class="nf-wall-glow nf-wg-1"></div>
+          <div class="nf-wall-glow nf-wg-2"></div>
+        </div>
+
+        <!-- 3 Crimson stealth quad-thruster drones with spinning red rotors & blood-red beams -->
+        <div class="nf-sprites">
+          <div class="nf-sprite-track nf-drone-track-1">
+            <div class="nf-sprite-bob nf-bob-drone-1">
+              <div class="nf-drone-beam nf-beam-right"></div>
+              <div class="nf-drone-body nf-drone-tilt-1">
+                <div class="nf-sprite-art nf-drone-art-1"></div>
+                <span class="nf-rotor nf-r1-rl"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r1-rr"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r1-fl"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r1-fr"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-drone-eye nf-eye-r"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nf-sprite-track nf-drone-track-2">
+            <div class="nf-sprite-bob nf-bob-drone-2">
+              <div class="nf-drone-beam nf-beam-left"></div>
+              <div class="nf-drone-body nf-drone-tilt-2">
+                <div class="nf-sprite-art nf-drone-art-2"></div>
+                <span class="nf-rotor nf-r2-rl"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r2-rr"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r2-fl"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r2-fr"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-drone-eye nf-eye-l"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nf-sprite-track nf-drone-track-3">
+            <div class="nf-sprite-bob nf-bob-drone-3">
+              <div class="nf-drone-beam nf-beam-right nf-beam-thin"></div>
+              <div class="nf-drone-body nf-drone-tilt-3">
+                <div class="nf-sprite-art nf-drone-art-3"></div>
+                <span class="nf-rotor nf-r1-rl"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r1-rr"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r1-fl"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-rotor nf-r1-fr"><span class="nf-rotor-blades"></span></span>
+                <span class="nf-drone-eye nf-eye-r"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Translucent foreground wind-blown ash/sand gust -->
+        <div class="nf-dust-fg">
+          <div class="nf-dust-fg-gust"></div>
+        </div>
+
+        <!-- Rigid iron post + crimson 404 housing -->
+        <div class="nf-fg-post"></div>
+        <!-- Creaking dead olive branches & vines -->
+        <div class="nf-fg-tree nf-tree-sway-dark"></div>
+      </div>
+
+      <!-- ==================== PHYSICAL HINGED ← Go back SIGN SPRITE ==================== -->
+      <a href="{{ "/" | relURL }}" id="nf-back-link" class="nf-back-link" aria-label="Go back">
+        <span class="nf-sign-viewport nf-sign-vp-light" aria-hidden="true">
+          <span class="nf-sign-strip nf-sign-strip-light"></span>
+        </span>
+        <span class="nf-sign-viewport nf-sign-vp-dark" aria-hidden="true">
+          <span class="nf-sign-strip nf-sign-strip-dark"></span>
+        </span>
+        <span class="sr-only">Go back</span>
+      </a>
+    </div>
+  </main>
+
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- if hugo.IsProduction }}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5e130d5003e54ea1b1d816103e8af1d6"}'></script>
+  {{- end }}
+</body>
+</html>

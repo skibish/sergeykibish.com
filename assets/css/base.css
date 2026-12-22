@@ -156,27 +156,6 @@
     outline-offset: 2px;
   }
 
-  /* 404 screen */
-  section.not-found {
-    @apply mx-auto px-5 py-16;
-    max-width: 960px;
-  }
-
-  section.not-found pre {
-    @apply mb-8 overflow-x-auto text-xs leading-none;
-    font-family: var(--font-mono);
-    color: var(--accent);
-  }
-
-  section.not-found p {
-    @apply mb-4 text-lg;
-  }
-
-  section.not-found a {
-    @apply font-bold underline underline-offset-4;
-    color: var(--accent);
-  }
-
   /* Visually hidden helper for screen readers */
   .sr-only {
     @apply absolute h-px w-px overflow-hidden p-0 -m-px border-0;
