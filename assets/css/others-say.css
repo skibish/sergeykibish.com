@@ -1,6 +1,52 @@
 /* ==========================================================================
    WORLD 4: OTHERS SAY — Monumental Print Broadsheet (Zero Repeating Cards)
    ========================================================================== */
+html[data-world="others-say"][data-theme="light"] {
+  --bg: #f9f4ec;
+  --seam-bg: #f9f4ec;
+  --surface: #fffdf9;
+  --surface-2: #efe7da;
+  --ink: #161113;
+  --ink-muted: #544648;
+  --border: #161113;
+  --border-soft: rgba(22, 17, 19, 0.2);
+  --accent: #b80c72;
+  --accent-2: #007d50;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(249, 244, 236, 0.94);
+  --nav-border: #161113;
+  --shadow-color: rgba(22, 17, 19, 0.14);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="others-say"][data-theme="light"] {
+    --accent: color(display-p3 0.75 0.05 0.45);
+    --accent-2: color(display-p3 0 0.50 0.32);
+  }
+}
+
+html[data-world="others-say"][data-theme="dark"] {
+  --bg: #120e16;
+  --seam-bg: #120e16;
+  --surface: #1b1622;
+  --surface-2: #251e2e;
+  --ink: #faf3ea;
+  --ink-muted: #b8a8be;
+  --border: rgba(250, 243, 234, 0.34);
+  --border-soft: rgba(250, 243, 234, 0.16);
+  --accent: #ff4dc2;
+  --accent-2: #ffc726;
+  --accent-ink: #160a14;
+  --nav-bg: rgba(18, 14, 22, 0.94);
+  --nav-border: rgba(250, 243, 234, 0.2);
+  --shadow-color: rgba(0, 0, 0, 0.55);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="others-say"][data-theme="dark"] {
+    --accent: color(display-p3 1 0.30 0.76);
+    --accent-2: color(display-p3 1 0.78 0.15);
+  }
+}
+
 @layer components {
   section.broadsheet {
     @apply mx-auto px-5 pt-8 pb-14;

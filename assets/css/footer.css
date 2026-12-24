@@ -50,6 +50,28 @@
     transform: scaleY(calc(1 + var(--footer-tension) * 0.09));
   }
 
+  /* Defer hidden diorama textures until user hovers, pulls, focuses, or opens the tucked footer */
+  html[data-footer-state="tucked"]:not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .diorama [data-pin],
+  html[data-footer-state="tucked"]:not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .diorama [data-patch],
+  html[data-footer-state="tucked"]:not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .diorama a.contact-label,
+  html[data-footer-state="tucked"]:not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .diorama .theme-toggle,
+  html[data-footer-state="tucked"]:not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .diorama .care-tag {
+    background-image: none;
+  }
+
+  /* Defer off-screen seam burlap texture until post-load when near the footer */
+  html[data-footer-state="tucked"]:not([data-footer-near="true"]):not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .woven-world {
+    background-image:
+      radial-gradient(circle at 30% 48%, rgba(255, 224, 175, 0.1) 0%, transparent 52%),
+      radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.58) 100%);
+  }
+
+  html[data-theme="light"][data-footer-state="tucked"]:not([data-footer-near="true"]):not([data-footer-pulling="true"]):not([data-footer-warm="true"]) .woven-world {
+    background-image:
+      radial-gradient(circle at 30% 48%, rgba(255, 248, 228, 0.34) 0%, transparent 54%),
+      radial-gradient(circle at 50% 50%, transparent 46%, rgba(88, 60, 28, 0.22) 100%);
+  }
+
   html[data-footer-state="opening"] footer.woven-footer {
     overflow: hidden;
   }

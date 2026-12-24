@@ -1,15 +1,35 @@
 {{- $u := .Destination -}}
+{{- $srcset := slice -}}
 {{- $w := "" -}}
 {{- $h := "" -}}
 {{- with .Page.Resources.GetMatch .Destination -}}
-  {{- $webp := .Process "webp" -}}
-  {{- $u = $webp.RelPermalink -}}
-  {{- $w = $webp.Width -}}
-  {{- $h = $webp.Height -}}
+  {{- $img := . -}}
+  {{- if eq $img.MediaType.SubType "gif" -}}
+    {{- $u = $img.RelPermalink -}}
+    {{- $w = $img.Width -}}
+    {{- $h = $img.Height -}}
+  {{- else -}}
+    {{- $origW := $img.Width -}}
+    {{- $fallback := cond (gt $origW 960) ($img.Resize "960x webp q80") ($img.Process "webp q80") -}}
+    {{- $u = $fallback.RelPermalink -}}
+    {{- $w = $fallback.Width -}}
+    {{- $h = $fallback.Height -}}
+    {{- range (slice 640 960 1400) -}}
+      {{- if gt $origW . -}}
+        {{- $resized := $img.Resize (printf "%dx webp q80" .) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $resized.Width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if le $origW 1400 -}}
+      {{- $origWebp := $img.Process "webp q80" -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $origWebp.RelPermalink $origWebp.Width) -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 <figure>
   <img
     src="{{ $u | safeURL }}"
+    {{- if gt (len $srcset) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 960px) 92vw, 820px"{{ end }}
     alt="{{ .Text }}"
     {{- if and $w $h }} width="{{ $w }}" height="{{ $h }}"{{ end }}
     decoding="async"

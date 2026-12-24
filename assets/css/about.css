@@ -1,6 +1,60 @@
 /* ==========================================================================
    WORLD 1: ABOUT — "The Signal Surface" (Non-Linear 2D Spatial Chamber)
    ========================================================================== */
+html[data-world="about"][data-theme="dark"] {
+  --bg: #07080b;
+  --seam-bg: #07080b;
+  --surface: rgba(12, 14, 20, 0.78);
+  --surface-2: rgba(20, 24, 34, 0.88);
+  --ink: #f1ede6;
+  --ink-muted: #969aa6;
+  --border: rgba(241, 237, 230, 0.22);
+  --border-soft: rgba(241, 237, 230, 0.13);
+  --accent: #2ec4ff;
+  --accent-chaos: #ff3b24;
+  --accent-ink: #051018;
+  --foil-grad: linear-gradient(180deg, rgba(46, 196, 255, 0.85) 0%, rgba(168, 142, 255, 0.6) 50%, rgba(96, 240, 218, 0.75) 100%);
+  --foil-grad-h: linear-gradient(90deg, rgba(46, 196, 255, 0.85) 0%, rgba(168, 142, 255, 0.6) 50%, rgba(96, 240, 218, 0.75) 100%);
+  --nav-bg: rgba(7, 8, 11, 0.94);
+  --nav-border: rgba(241, 237, 230, 0.11);
+  --shadow-color: rgba(0, 0, 0, 0.6);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="about"][data-theme="dark"] {
+    --accent: color(display-p3 0.16 0.77 1);
+    --accent-chaos: color(display-p3 0.99 0.23 0.14);
+    --foil-grad: linear-gradient(180deg, color(display-p3 0.16 0.77 1 / 0.9) 0%, color(display-p3 0.66 0.56 1 / 0.65) 50%, color(display-p3 0.34 0.95 0.85 / 0.8) 100%);
+    --foil-grad-h: linear-gradient(90deg, color(display-p3 0.16 0.77 1 / 0.9) 0%, color(display-p3 0.66 0.56 1 / 0.65) 50%, color(display-p3 0.34 0.95 0.85 / 0.8) 100%);
+  }
+}
+
+html[data-world="about"][data-theme="light"] {
+  --bg: #efeae0;
+  --seam-bg: #efeae0;
+  --surface: rgba(249, 246, 239, 0.82);
+  --surface-2: rgba(232, 226, 214, 0.92);
+  --ink: #111216;
+  --ink-muted: #565863;
+  --border: rgba(17, 18, 22, 0.26);
+  --border-soft: rgba(17, 18, 22, 0.15);
+  --accent: #0f56ff;
+  --accent-chaos: #dc2a16;
+  --accent-ink: #ffffff;
+  --foil-grad: linear-gradient(180deg, rgba(15, 86, 255, 0.85) 0%, rgba(102, 74, 226, 0.65) 52%, rgba(12, 168, 178, 0.78) 100%);
+  --foil-grad-h: linear-gradient(90deg, rgba(15, 86, 255, 0.85) 0%, rgba(102, 74, 226, 0.65) 52%, rgba(12, 168, 178, 0.78) 100%);
+  --nav-bg: rgba(239, 234, 224, 0.94);
+  --nav-border: rgba(17, 18, 22, 0.13);
+  --shadow-color: rgba(20, 18, 14, 0.12);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="about"][data-theme="light"] {
+    --accent: color(display-p3 0.06 0.34 1);
+    --accent-chaos: color(display-p3 0.86 0.16 0.08);
+    --foil-grad: linear-gradient(180deg, color(display-p3 0.06 0.34 1 / 0.88) 0%, color(display-p3 0.40 0.28 0.90 / 0.68) 52%, color(display-p3 0.04 0.66 0.72 / 0.82) 100%);
+    --foil-grad-h: linear-gradient(90deg, color(display-p3 0.06 0.34 1 / 0.88) 0%, color(display-p3 0.40 0.28 0.90 / 0.68) 52%, color(display-p3 0.04 0.66 0.72 / 0.82) 100%);
+  }
+}
+
 @layer components {
   #world-canvas {
     @apply pointer-events-none fixed inset-0 z-0 h-screen w-screen;

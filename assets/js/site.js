@@ -104,8 +104,21 @@
     const trigger = footer.querySelector('.seam-trigger');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    let footerWarmed = false;
+    function warmFooter() {
+      if (footerWarmed) return;
+      footerWarmed = true;
+      html.dataset.footerWarm = 'true';
+      const earthImg = footer.querySelector('img.earth-img[data-src]');
+      if (earthImg) {
+        earthImg.src = earthImg.dataset.src;
+        earthImg.removeAttribute('data-src');
+      }
+    }
+
     if (reducedMotion.matches) {
       delete html.dataset.footerState;
+      warmFooter();
       return;
     }
 
@@ -195,6 +208,7 @@
     }
 
     function finishOpen() {
+      warmFooter();
       state = 'open';
       cancelAnim();
       clearTimeout(wheelIdleTimer);
@@ -209,6 +223,7 @@
 
     function openFooter(opts = {}) {
       if (state !== 'tucked') return;
+      warmFooter();
       const { instant = false, scroll = true } = opts;
       cancelAnim();
       clearTimeout(wheelIdleTimer);
@@ -318,6 +333,7 @@
       }
 
       e.preventDefault();
+      warmFooter();
       cancelAnim();
       clearTimeout(wheelIdleTimer);
 
@@ -338,6 +354,7 @@
     function onTouchStart(e) {
       if (state !== 'tucked' || e.touches.length !== 1) return;
       touchArmed = isAtBottom();
+      if (touchArmed) warmFooter();
       touchStartY = e.touches[0].clientY;
     }
 
@@ -354,6 +371,7 @@
       if (!isAtBottom()) return;
 
       e.preventDefault();
+      warmFooter();
       cancelAnim();
       effort = dy;
 
@@ -398,6 +416,10 @@
       }
     }
 
+    function onTriggerHover() {
+      warmFooter();
+    }
+
     function cleanupListeners() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
@@ -406,7 +428,10 @@
       window.removeEventListener('touchend', onTouchEnd);
       window.removeEventListener('touchcancel', onTouchEnd);
       window.removeEventListener('keydown', onKeyDown);
-      if (trigger) trigger.removeEventListener('click', onTriggerClick);
+      if (trigger) {
+        trigger.removeEventListener('click', onTriggerClick);
+        trigger.removeEventListener('pointerenter', onTriggerHover);
+      }
       footer.removeEventListener('focusin', onFooterFocusIn);
       reducedMotion.removeEventListener('change', onReducedMotionChange);
     }
@@ -418,8 +443,86 @@
     window.addEventListener('touchend', onTouchEnd, { passive: true });
     window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     window.addEventListener('keydown', onKeyDown);
-    if (trigger) trigger.addEventListener('click', onTriggerClick);
+    if (trigger) {
+      trigger.addEventListener('click', onTriggerClick);
+      trigger.addEventListener('pointerenter', onTriggerHover, { passive: true });
+    }
     footer.addEventListener('focusin', onFooterFocusIn);
     reducedMotion.addEventListener('change', onReducedMotionChange);
+
+    // Load the peeking burlap texture strictly post-onload when footer approaches viewport
+    const observeNearFooter = () => {
+      if (state !== 'tucked' || html.dataset.footerNear === 'true') return;
+      if (!('IntersectionObserver' in window)) {
+        html.dataset.footerNear = 'true';
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          html.dataset.footerNear = 'true';
+          io.disconnect();
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(footer);
+    };
+    const scheduleFooterNear = () => setTimeout(observeNearFooter, 0);
+    if (document.readyState === 'complete') {
+      scheduleFooterNear();
+    } else {
+      window.addEventListener('load', scheduleFooterNear, { once: true });
+    }
+  })();
+
+  /* ------------------------------------------------------------------------
+     Deferred Third-Party Embeds (Giscus, SpeakerDeck) — strictly post-onload
+     ------------------------------------------------------------------------ */
+  (() => {
+    const slots = document.querySelectorAll('.giscus-slot, .speakerdeck-slot');
+    if (!slots.length) return;
+
+    function mountSlot(slot) {
+      if (slot.dataset.mounted === 'true') return;
+      slot.dataset.mounted = 'true';
+
+      const script = document.createElement('script');
+      script.async = true;
+
+      if (slot.classList.contains('giscus-slot')) {
+        script.src = 'https://giscus.app/client.js';
+        script.crossOrigin = 'anonymous';
+      } else {
+        script.src = 'https://speakerdeck.com/assets/embed.js';
+        script.className = 'speakerdeck-embed';
+      }
+
+      for (const attr of slot.attributes) {
+        if (attr.name.startsWith('data-') && attr.name !== 'data-mounted') {
+          script.setAttribute(attr.name, attr.value);
+        }
+      }
+      slot.appendChild(script);
+    }
+
+    function observeSlots() {
+      if (!('IntersectionObserver' in window)) {
+        slots.forEach(mountSlot);
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(entry.target);
+          mountSlot(entry.target);
+        }
+      }, { rootMargin: '400px 0px' });
+      slots.forEach((slot) => io.observe(slot));
+    }
+
+    const schedule = () => setTimeout(observeSlots, 0);
+    if (document.readyState === 'complete') {
+      schedule();
+    } else {
+      window.addEventListener('load', schedule, { once: true });
+    }
   })();
 })();

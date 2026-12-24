@@ -1,6 +1,170 @@
 /* ==========================================================================
    WORLD 5: MUSIC — Full-Bleed Screenprint Gig Bill (Expandable Deck)
    ========================================================================== */
+html[data-world="music"][data-theme="dark"] {
+  --bg: #0b0a0c;
+  --seam-bg: #0b0a0c;
+  --surface: #141216;
+  --surface-2: #1f1b22;
+  --ink: #f7f0e0;
+  --ink-muted: #b9ae98;
+  --border: #f7f0e0;
+  --border-soft: rgba(247, 240, 224, 0.24);
+  --accent: #c9180e;
+  --accent-2: #f7f0e0;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(11, 10, 12, 0.94);
+  --nav-border: rgba(247, 240, 224, 0.24);
+  --shadow-color: #c9180e;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-theme="dark"] {
+    --accent: color(display-p3 0.80 0.09 0.05);
+  }
+}
+
+html[data-world="music"][data-theme="light"] {
+  --bg: #f3ece0;
+  --seam-bg: #f3ece0;
+  --surface: #ebe1d0;
+  --surface-2: #dfd2bc;
+  --ink: #0f0d0c;
+  --ink-muted: #50463d;
+  --border: #0f0d0c;
+  --border-soft: rgba(15, 13, 12, 0.24);
+  --accent: #be160c;
+  --accent-2: #0f0d0c;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(243, 236, 224, 0.94);
+  --nav-border: #0f0d0c;
+  --shadow-color: #0f0d0c;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-theme="light"] {
+    --accent: color(display-p3 0.76 0.08 0.04);
+  }
+}
+
+/* 01. Elevator — ultraviolet dome / lavender */
+html[data-world="music"][data-music-record="elevator"][data-theme="dark"] {
+  --bg: #140d1f; --seam-bg: #140d1f;
+  --surface: #201533; --surface-2: #2c1d45;
+  --ink: #f4edff; --ink-muted: #bfb0d9;
+  --border: #e6d6ff; --border-soft: rgba(244, 237, 255, 0.22);
+  --accent: #b86bff; --accent-ink: #0f071a;
+  --nav-bg: rgba(20, 13, 31, 0.94); --nav-border: rgba(244, 237, 255, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="elevator"][data-theme="dark"] { --accent: color(display-p3 0.72 0.40 1); }
+}
+html[data-world="music"][data-music-record="elevator"][data-theme="light"] {
+  --bg: #ede5f7; --seam-bg: #ede5f7;
+  --surface: #e1d4f2; --surface-2: #d3c0eb;
+  --ink: #160d24; --ink-muted: #554370;
+  --border: #160d24; --border-soft: rgba(22, 13, 36, 0.22);
+  --accent: #7f32e8; --accent-ink: #ffffff;
+  --nav-bg: rgba(237, 229, 247, 0.94); --nav-border: #160d24;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="elevator"][data-theme="light"] { --accent: color(display-p3 0.50 0.18 0.92); }
+}
+
+/* 02. The Wall — whitewashed brick / foliage emerald-lime */
+html[data-world="music"][data-music-record="the-wall"][data-theme="dark"] {
+  --bg: #131614; --seam-bg: #131614;
+  --surface: #1d221f; --surface-2: #272e2a;
+  --ink: #f4f6f2; --ink-muted: #aeb8b0;
+  --border: #e6eee4; --border-soft: rgba(244, 246, 242, 0.22);
+  --accent: #5ee026; --accent-ink: #0c140a;
+  --nav-bg: rgba(19, 22, 20, 0.94); --nav-border: rgba(244, 246, 242, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-wall"][data-theme="dark"] { --accent: color(display-p3 0.36 0.90 0.14); }
+}
+html[data-world="music"][data-music-record="the-wall"][data-theme="light"] {
+  --bg: #eff0ed; --seam-bg: #eff0ed;
+  --surface: #e3e5e0; --surface-2: #d4d8d0;
+  --ink: #121512; --ink-muted: #4d544e;
+  --border: #121512; --border-soft: rgba(18, 21, 18, 0.22);
+  --accent: #258714; --accent-ink: #ffffff;
+  --nav-bg: rgba(239, 240, 237, 0.94); --nav-border: #121512;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-wall"][data-theme="light"] { --accent: color(display-p3 0.14 0.56 0.07); }
+}
+
+/* 03. The World Has Changed — terracotta sun / amber bird */
+html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="dark"] {
+  --bg: #1c100b; --seam-bg: #1c100b;
+  --surface: #2a1810; --surface-2: #382116;
+  --ink: #fdf2e6; --ink-muted: #d4b59c;
+  --border: #fae0c5; --border-soft: rgba(253, 242, 230, 0.22);
+  --accent: #f28c28; --accent-ink: #1b0e06;
+  --nav-bg: rgba(28, 16, 11, 0.94); --nav-border: rgba(253, 242, 230, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="dark"] { --accent: color(display-p3 0.97 0.56 0.14); }
+}
+html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="light"] {
+  --bg: #f7ead9; --seam-bg: #f7ead9;
+  --surface: #efd8be; --surface-2: #e5c5a2;
+  --ink: #21110a; --ink-muted: #694938;
+  --border: #21110a; --border-soft: rgba(33, 17, 10, 0.22);
+  --accent: #bf4d21; --accent-ink: #ffffff;
+  --nav-bg: rgba(247, 234, 217, 0.94); --nav-border: #21110a;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="the-world-has-changed"][data-theme="light"] { --accent: color(display-p3 0.78 0.29 0.12); }
+}
+
+/* 04. 1 D — midnight skyline / electric cyan-blue neon */
+html[data-world="music"][data-music-record="1-d"][data-theme="dark"] {
+  --bg: #07131d; --seam-bg: #07131d;
+  --surface: #0e2130; --surface-2: #152f44;
+  --ink: #eaf6ff; --ink-muted: #96b8d4;
+  --border: #cceaff; --border-soft: rgba(234, 246, 255, 0.22);
+  --accent: #38b6ff; --accent-ink: #04101a;
+  --nav-bg: rgba(7, 19, 29, 0.94); --nav-border: rgba(234, 246, 255, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="1-d"][data-theme="dark"] { --accent: color(display-p3 0.20 0.72 1); }
+}
+html[data-world="music"][data-music-record="1-d"][data-theme="light"] {
+  --bg: #e3f0fa; --seam-bg: #e3f0fa;
+  --surface: #d1e5f5; --surface-2: #bdd9ef;
+  --ink: #091826; --ink-muted: #3b5a75;
+  --border: #091826; --border-soft: rgba(9, 24, 38, 0.22);
+  --accent: #0968ba; --accent-ink: #ffffff;
+  --nav-bg: rgba(227, 240, 250, 0.94); --nav-border: #091826;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="1-d"][data-theme="light"] { --accent: color(display-p3 0.04 0.41 0.76); }
+}
+
+/* 05. Can You Get It? — velvety plum / rose-pink smoke */
+html[data-world="music"][data-music-record="can-you-get-it"][data-theme="dark"] {
+  --bg: #1c0b16; --seam-bg: #1c0b16;
+  --surface: #2c1324; --surface-2: #3d1b32;
+  --ink: #fff0f6; --ink-muted: #d9a8be;
+  --border: #ffd6e8; --border-soft: rgba(255, 240, 246, 0.22);
+  --accent: #ff6ea8; --accent-ink: #1e0613;
+  --nav-bg: rgba(28, 11, 22, 0.94); --nav-border: rgba(255, 240, 246, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="can-you-get-it"][data-theme="dark"] { --accent: color(display-p3 1 0.42 0.66); }
+}
+html[data-world="music"][data-music-record="can-you-get-it"][data-theme="light"] {
+  --bg: #fae8f0; --seam-bg: #fae8f0;
+  --surface: #f3d5e3; --surface-2: #e9bfd3;
+  --ink: #240b18; --ink-muted: #6e4157;
+  --border: #240b18; --border-soft: rgba(36, 11, 24, 0.22);
+  --accent: #bd2064; --accent-ink: #ffffff;
+  --nav-bg: rgba(250, 232, 240, 0.94); --nav-border: #240b18;
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="music"][data-music-record="can-you-get-it"][data-theme="light"] { --accent: color(display-p3 0.78 0.11 0.40); }
+}
+
 @keyframes drawerFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

@@ -47,7 +47,8 @@
         <div class="earth-orbit" aria-hidden="true"></div>
         <div class="earth-wrap">
           <div class="earth-sphere">
-            <img src="{{ $earth.RelPermalink }}" width="392" height="392" alt="Hand-knitted wool planet with five imaginary felt, burlap, and tweed continents" loading="lazy" decoding="async">
+            <img class="earth-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" data-src="{{ $earth.RelPermalink }}" width="392" height="392" alt="Hand-knitted wool planet with five imaginary felt, burlap, and tweed continents" decoding="async">
+            <noscript><img src="{{ $earth.RelPermalink }}" width="392" height="392" alt="Hand-knitted wool planet with five imaginary felt, burlap, and tweed continents" loading="lazy" decoding="async"></noscript>
           </div>
           <svg class="earth-rim" viewBox="0 0 400 400" aria-hidden="true">
             <circle cx="200" cy="200" r="193" fill="none" stroke="rgba(244,224,178,0.58)" stroke-width="2.6" stroke-dasharray="10 8" stroke-linecap="round"/>

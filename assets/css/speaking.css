@@ -1,6 +1,57 @@
 /* ==========================================================================
    WORLD 3: SPEAKING — Berlin Kreuzberg Wheatpaste Poster Collage
    ========================================================================== */
+html[data-world="speaking"][data-theme="light"] {
+  --bg: #d9d5cc;
+  --seam-bg: #d9d5cc;
+  --wall-grain: rgba(20, 18, 16, 0.055);
+  --surface: #fffdf6;
+  --surface-2: #ede8da;
+  --ink: #0b0b0e;
+  --ink-muted: #403f48;
+  --border: #0b0b0e;
+  --border-soft: rgba(11, 11, 14, 0.22);
+  --accent: #e01622;
+  --accent-2: #ffe600;
+  --accent-ink: #ffffff;
+  --nav-bg: rgba(217, 213, 204, 0.94);
+  --nav-border: #0b0b0e;
+  --shadow-color: #0b0b0e;
+  --tape-bg: rgba(255, 244, 185, 0.85);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="speaking"][data-theme="light"] {
+    --accent: color(display-p3 0.90 0.08 0.13);
+    --accent-2: color(display-p3 1 0.90 0);
+  }
+}
+
+html[data-world="speaking"][data-theme="dark"] {
+  --bg: #101114;
+  --seam-bg: #101114;
+  --wall-grain: rgba(255, 255, 255, 0.045);
+  --surface: #181a20;
+  --surface-2: #22252e;
+  --ink: #f6f4ee;
+  --ink-muted: #aeb0be;
+  --border: #f6f4ee;
+  --border-soft: rgba(246, 244, 238, 0.2);
+  --accent: #c7ff0d;
+  --accent-2: #d91c3a;
+  --accent-ink: #0a0b0e;
+  --nav-bg: rgba(16, 17, 20, 0.94);
+  --nav-border: rgba(246, 244, 238, 0.28);
+  --shadow-color: rgba(199, 255, 13, 0.85);
+  --tape-bg: rgba(246, 244, 238, 0.22);
+}
+@supports (color: color(display-p3 1 1 1)) {
+  html[data-world="speaking"][data-theme="dark"] {
+    --accent: color(display-p3 0.78 1 0.05);
+    --accent-2: color(display-p3 0.88 0.11 0.24);
+    --shadow-color: color(display-p3 0.78 1 0.05 / 0.8);
+  }
+}
+
 html[data-world="speaking"] body {
   background-image:
     radial-gradient(var(--wall-grain) 1.1px, transparent 0),

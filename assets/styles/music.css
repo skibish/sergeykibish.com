@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+
+@import "../css/tokens.css";
+@import "../css/base.css";
+@import "../css/music.css";
+@import "../css/footer.css";
